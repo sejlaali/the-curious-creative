@@ -3,8 +3,8 @@ import { createFileRoute } from "@tanstack/react-router";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Sejla — Portfolio & Scrapbook" },
-      { name: "description", content: "Sejla Ali, NYC software engineer: resume, projects and interests, in scrapbook form." },
+      { title: "Sejla Ali — Software Engineer" },
+      { name: "description", content: "Sejla Ali, NYC software engineer: resume, projects and interests." },
     ],
   }),
   component: Index,
@@ -21,110 +21,80 @@ const jobs = [
 const skills = ["TypeScript", "React", "Next.js", "Node.js", "GraphQL", "SQL", "LLM interfaces", "Streaming chat UI", "Claude Code agents", "Shopify", "Docker", "Mixpanel"];
 
 const interests = [
-  { emoji: "✈️", title: "Traveling", text: "Passport stamps > souvenirs.", bg: "bg-pink", rot: "-rotate-3" },
-  { emoji: "🏋️", title: "Fitness", text: "Lifting heavy, sweating happily.", bg: "bg-mint", rot: "rotate-2" },
-  { emoji: "🎶", title: "Music", text: "Always a playlist for the moment.", bg: "bg-secondary", rot: "-rotate-1" },
+  { title: "Traveling", text: "Collecting cities, food markets and long walks with no plan." },
+  { title: "Fitness", text: "Strength training keeps me grounded and disciplined." },
+  { title: "Music", text: "There is always a playlist for the moment, and the work." },
 ];
 
 function Index() {
   return (
-    <main className="mx-auto max-w-5xl px-5 py-12 text-foreground">
-      {/* Cover */}
-      <header className="relative grid items-center gap-10 md:grid-cols-[1.3fr_1fr]">
-        <div>
-          <p className="font-hand text-3xl text-primary">hi there, welcome to my</p>
-          <h1 className="font-display text-6xl font-black leading-none md:text-8xl">
-            scrap<span className="inline-block -rotate-6 bg-secondary px-2">book</span>
-          </h1>
-          <p className="mt-6 max-w-md text-lg leading-relaxed">
-            I'm <strong>Sejla Ali</strong>, a New York software engineer who went from support desk to
-            building AI-powered tools people actually use.
-          </p>
-          <nav className="mt-8 flex flex-wrap gap-3 font-hand text-2xl">
-            {[["#resume", "resume"], ["#interests", "interests"], ["#contact", "say hi"]].map(([href, label], i) => (
-              <a key={href} href={href} className={`paper wiggle px-4 py-1 ${i % 2 ? "rotate-2" : "-rotate-2"}`}>
-                {label} →
-              </a>
-            ))}
-          </nav>
+    <main className="mx-auto max-w-6xl px-6 text-foreground md:px-10">
+      <nav className="flex items-center justify-between border-b border-border py-6 text-sm">
+        <span className="font-display text-2xl">Sejla Ali</span>
+        <div className="flex gap-6 text-muted-foreground">
+          <a href="#work" className="hover:text-foreground">Work</a>
+          <a href="#interests" className="hover:text-foreground">Interests</a>
+          <a href="#contact" className="hover:text-foreground">Contact</a>
         </div>
-        <div className="paper tape wiggle mx-auto w-64 rotate-3 p-3 pb-10">
-          <div className="flex aspect-square items-center justify-center bg-muted font-display text-8xl font-black text-primary">
-            S
-          </div>
-          <p className="mt-3 text-center font-hand text-2xl">me, probably shipping 🚀</p>
-        </div>
+      </nav>
+
+      <header className="py-24 md:py-36">
+        <p className="text-xs uppercase tracking-[0.25em] text-muted-foreground">Software Engineer · New York</p>
+        <h1 className="mt-8 max-w-4xl font-display text-5xl leading-[1.05] md:text-7xl">
+          I build thoughtful software, from <em className="text-primary">AI-powered</em> products to the tools teams rely on.
+        </h1>
+        <p className="mt-10 max-w-xl text-lg leading-relaxed text-muted-foreground">
+          Seven years at OpenAsset, from Support Engineer to Software Engineer II. A support-first approach: turning
+          ambiguous problems into solutions people actually adopt.
+        </p>
       </header>
 
-      {/* Resume */}
-      <section id="resume" className="mt-24">
-        <h2 className="font-display text-4xl font-black">
-          the <span className="text-primary underline decoration-wavy underline-offset-8">resume</span> part
-        </h2>
-        <div className="mt-10 grid gap-8 md:grid-cols-[1.6fr_1fr]">
-          <div className="paper tape lined -rotate-1 p-8">
-            <ol className="space-y-7">
-              {jobs.map((j) => (
-                <li key={j.role}>
-                  <p className="font-hand text-xl text-primary">{j.years}</p>
-                  <h3 className="font-display text-2xl font-semibold">{j.role}</h3>
-                  <p className="text-muted-foreground">@ {j.place}</p>
-                  <p className="mt-1">{j.note}</p>
-                </li>
-              ))}
-            </ol>
-          </div>
-          <div className="space-y-8">
-            <div className="paper rotate-2 bg-mint p-6">
-              <h3 className="font-hand text-3xl">things I'm good at</h3>
-              <ul className="mt-3 flex flex-wrap gap-2">
-                {skills.map((s, i) => (
-                  <li key={s} className={`border-[1.5px] border-border bg-card px-2 py-0.5 text-sm ${i % 2 ? "rotate-2" : "-rotate-2"}`}>
-                    {s}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="paper -rotate-2 bg-secondary p-6 font-hand text-2xl leading-snug">
-              support-first engineer: I turn fuzzy user problems into tools that get adopted.
-              <span className="mt-2 block text-lg">7 years @ OpenAsset ✦ NYC ↔ London</span>
-            </div>
+      <section id="work" className="grid gap-12 border-t border-border py-20 md:grid-cols-[1fr_2.5fr]">
+        <h2 className="text-xs uppercase tracking-[0.25em] text-muted-foreground">Experience</h2>
+        <div>
+          <ol className="divide-y divide-border">
+            {jobs.map((j) => (
+              <li key={j.role} className="grid gap-2 py-8 first:pt-0 md:grid-cols-[10rem_1fr]">
+                <p className="text-sm text-muted-foreground">{j.years}</p>
+                <div>
+                  <h3 className="font-display text-3xl">{j.role}</h3>
+                  <p className="mt-1 text-sm text-primary">{j.place}</p>
+                  <p className="mt-3 max-w-2xl leading-relaxed text-muted-foreground">{j.note}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <div className="mt-12">
+            <h3 className="text-xs uppercase tracking-[0.25em] text-muted-foreground">Toolkit</h3>
+            <p className="mt-4 max-w-2xl leading-loose">{skills.join("  ·  ")}</p>
           </div>
         </div>
       </section>
 
-      {/* Interests */}
-      <section id="interests" className="mt-24">
-        <h2 className="font-display text-4xl font-black">
-          stuff I <span className="inline-block rotate-3 bg-pink px-2">love</span>
-        </h2>
-        <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-          {interests.map((it) => (
-            <div key={it.title} className={`paper tape wiggle p-5 pt-8 ${it.bg} ${it.rot}`}>
-              <div className="text-5xl">{it.emoji}</div>
-              <h3 className="mt-3 font-display text-xl font-semibold">{it.title}</h3>
-              <p className="mt-1 font-hand text-2xl leading-tight">{it.text}</p>
+      <section id="interests" className="grid gap-12 border-t border-border py-20 md:grid-cols-[1fr_2.5fr]">
+        <h2 className="text-xs uppercase tracking-[0.25em] text-muted-foreground">Beyond work</h2>
+        <div className="grid gap-10 sm:grid-cols-3">
+          {interests.map((it, i) => (
+            <div key={it.title}>
+              <p className="font-display text-5xl text-primary">0{i + 1}</p>
+              <h3 className="mt-4 font-display text-2xl">{it.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{it.text}</p>
             </div>
           ))}
         </div>
       </section>
 
-      {/* Contact */}
-      <section id="contact" className="mt-24 mb-10 text-center">
-        <div className="paper tape mx-auto max-w-lg -rotate-1 p-10">
-          <p className="font-hand text-3xl text-primary">psst…</p>
-          <h2 className="font-display text-4xl font-black">let's make something</h2>
-          <div className="mt-6 flex flex-wrap justify-center gap-4">
-            <a href="mailto:sejlaali@gmail.com" className="wiggle inline-block -rotate-2 bg-primary px-6 py-3 text-primary-foreground">
-              sejlaali@gmail.com
-            </a>
-            <a href="https://linkedin.com/in/sejlaali" target="_blank" rel="noreferrer" className="paper wiggle inline-block rotate-2 px-6 py-3">
-              LinkedIn ↗
-            </a>
-          </div>
-        </div>
-        <p className="mt-10 font-hand text-xl text-muted-foreground">glued together with love ✂️</p>
+      <section id="contact" className="border-t border-border py-24 md:py-32">
+        <p className="text-xs uppercase tracking-[0.25em] text-muted-foreground">Contact</p>
+        <a href="mailto:sejlaali@gmail.com" className="mt-6 block font-display text-4xl transition-colors hover:text-primary md:text-6xl">
+          sejlaali@gmail.com <span aria-hidden>→</span>
+        </a>
+        <a href="https://linkedin.com/in/sejlaali" target="_blank" rel="noreferrer" className="mt-6 inline-block text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground">
+          LinkedIn
+        </a>
       </section>
+
+      <footer className="border-t border-border py-8 text-xs text-muted-foreground">© {new Date().getFullYear()} Sejla Ali</footer>
     </main>
   );
 }

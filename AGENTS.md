@@ -31,4 +31,4 @@ use the editor.
 
 ## Decisions
 - Portfolio is a single page in src/routes/index.tsx with content arrays at the top; why: easy to edit.
-- Scrapbook utilities (paper, tape, lined, wiggle) live in src/styles.css; why: one design system.
+- Design tokens and fonts live in src/styles.css; why: one design system.
