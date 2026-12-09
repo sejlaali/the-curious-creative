@@ -30,7 +30,7 @@ function Index() {
   return (
     <main className="mx-auto max-w-6xl px-6 text-foreground md:px-10">
       <nav className="flex items-center justify-between border-b border-border py-6 text-sm">
-        <span className="font-display text-2xl">Sejla Ali</span>
+        <span className="font-display text-lg font-semibold uppercase tracking-wide">Sejla Ali</span>
         <div className="flex gap-6 text-muted-foreground">
           <a href="#work" className="hover:text-foreground">Work</a>
           <a href="#interests" className="hover:text-foreground">Interests</a>
@@ -40,8 +40,8 @@ function Index() {
 
       <header className="py-24 md:py-36">
         <p className="text-xs uppercase tracking-[0.25em] text-muted-foreground">Software Engineer · New York</p>
-        <h1 className="mt-8 max-w-4xl font-display text-5xl leading-[1.05] md:text-7xl">
-          I build thoughtful software, from <em className="text-primary">AI-powered</em> products to the tools teams rely on.
+        <h1 className="mt-8 max-w-5xl font-display text-5xl font-semibold uppercase leading-[0.98] tracking-tight md:text-7xl">
+          I build thoughtful software, from <span className="text-primary">AI-powered</span> products to the tools teams rely on.
         </h1>
         <p className="mt-10 max-w-xl text-lg leading-relaxed text-muted-foreground">
           Seven years at OpenAsset, from Support Engineer to Software Engineer II. A support-first approach: turning
@@ -49,7 +49,17 @@ function Index() {
         </p>
       </header>
 
-      <section id="work" className="grid gap-12 border-t border-border py-20 md:grid-cols-[1fr_2.5fr]">
+      <div className="-mx-6 overflow-hidden border-y border-border py-4 md:-mx-10" aria-hidden>
+        <div className="animate-marquee flex w-max gap-10 whitespace-nowrap text-sm font-medium uppercase tracking-[0.2em] text-muted-foreground">
+          {Array.from({ length: 2 }).flatMap((_, k) =>
+            ["Software engineering", "AI-powered products", "Internal tooling", "Support-first", "New York"].map((t) => (
+              <span key={`${k}-${t}`}>{t} <span className="ml-10 text-primary">•</span></span>
+            )),
+          )}
+        </div>
+      </div>
+
+      <section id="work" className="grid gap-12 py-20 md:grid-cols-[1fr_2.5fr]">
         <h2 className="text-xs uppercase tracking-[0.25em] text-muted-foreground">Experience</h2>
         <div>
           <ol className="divide-y divide-border">
@@ -57,7 +67,7 @@ function Index() {
               <li key={j.role} className="grid gap-2 py-8 first:pt-0 md:grid-cols-[10rem_1fr]">
                 <p className="text-sm text-muted-foreground">{j.years}</p>
                 <div>
-                  <h3 className="font-display text-3xl">{j.role}</h3>
+                  <h3 className="font-display text-2xl font-semibold uppercase tracking-tight">{j.role}</h3>
                   <p className="mt-1 text-sm text-primary">{j.place}</p>
                   <p className="mt-3 max-w-2xl leading-relaxed text-muted-foreground">{j.note}</p>
                 </div>
@@ -76,8 +86,8 @@ function Index() {
         <div className="grid gap-10 sm:grid-cols-3">
           {interests.map((it, i) => (
             <div key={it.title}>
-              <p className="font-display text-5xl text-primary">0{i + 1}</p>
-              <h3 className="mt-4 font-display text-2xl">{it.title}</h3>
+              <p className="font-display text-4xl font-semibold text-primary">0{i + 1}</p>
+              <h3 className="mt-4 font-display text-xl font-semibold uppercase">{it.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{it.text}</p>
             </div>
           ))}
@@ -86,7 +96,7 @@ function Index() {
 
       <section id="contact" className="border-t border-border py-24 md:py-32">
         <p className="text-xs uppercase tracking-[0.25em] text-muted-foreground">Contact</p>
-        <a href="mailto:sejlaali@gmail.com" className="mt-6 block font-display text-4xl transition-colors hover:text-primary md:text-6xl">
+        <a href="mailto:sejlaali@gmail.com" className="mt-6 block font-display text-4xl font-semibold uppercase tracking-tight transition-colors hover:text-primary md:text-6xl">
           sejlaali@gmail.com <span aria-hidden>→</span>
         </a>
         <a href="https://linkedin.com/in/sejlaali" target="_blank" rel="noreferrer" className="mt-6 inline-block text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground">
