@@ -62,6 +62,7 @@
   --color-mint: var(--mint);
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);
@@ -170,4 +171,46 @@ body {
 
 @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @utility animate-marquee { animation: marquee 40s linear infinite; }
-@media (prefers-reduced-motion: reduce) { .animate-marquee { animation: none; } }
+
+.hero-title {
+  font-size: clamp(2.65rem, 10.8vw, 10.5rem);
+  line-height: 0.84;
+}
+
+@keyframes hero-line-in {
+  from { opacity: 0; transform: translateY(0.55em); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes hero-image-in {
+  from { opacity: 0; clip-path: inset(0 0 100% 0); }
+  to { opacity: 1; clip-path: inset(0 0 0 0); }
+}
+
+@keyframes section-in {
+  from { opacity: 0; transform: translateY(3rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+html { scroll-behavior: smooth; }
+::selection { background: var(--primary); color: var(--primary-foreground); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-line { animation: hero-line-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) both; }
+  .hero-line:nth-child(2) { animation-delay: 100ms; }
+  .hero-line:nth-child(3) { animation-delay: 200ms; }
+  .hero-image { animation: hero-image-in 1.2s 250ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+  @supports (animation-timeline: view()) {
+    .scroll-reveal {
+      animation: section-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 22%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .animate-marquee { animation: none; }
+}
