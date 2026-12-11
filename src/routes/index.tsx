@@ -162,7 +162,7 @@ function Index() {
         <p className="hero-line text-sm text-muted-foreground">Software engineer · New York</p>
         <h1 className="hero-line mt-6 max-w-3xl font-display text-4xl font-semibold leading-[1.08] tracking-[-0.03em] md:text-6xl">
           Hi, I'm <WaveName text="Sejla" />
-          <span className="font-serif font-normal italic text-muted-foreground">(SHAY-lah)</span>
+          {" "}<span className="font-serif font-normal italic text-muted-foreground">(SHAY-lah)</span>
           <span className="text-primary">.</span> I build thoughtful software with a{" "}
           <em className="font-serif font-normal italic">human</em> point of view.
         </h1>
