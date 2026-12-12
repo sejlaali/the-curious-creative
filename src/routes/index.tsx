@@ -4,13 +4,13 @@ import { useEffect, useRef, useState, type MouseEvent } from "react";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Sejla Ali — Software Engineer, New York" },
+      { title: "Sejla Ali · Frontend & Product Engineer, New York" },
       {
         name: "description",
         content:
           "Sejla Ali is a New York software engineer building thoughtful AI products, digital experiences and tools with tangible impact.",
       },
-      { property: "og:title", content: "Sejla Ali — Software Engineer, New York" },
+      { property: "og:title", content: "Sejla Ali · Frontend & Product Engineer, New York" },
       {
         property: "og:description",
         content: "Thoughtful software. Tangible impact. Explore Sejla's work, experience and life beyond the screen.",
@@ -24,56 +24,55 @@ export const Route = createFileRoute("/")({
 
 const jobs = [
   {
-    years: "2024 — now",
+    years: "2024 to now",
     role: "Software Engineer II",
     place: "OpenAsset, NYC",
-    note: "Built the real-time streaming chat for ShredAI (100+ customers) and AI review workflows that cut manual review time by 50%. Mentoring 2 junior engineers.",
+    note: "Built the real-time streaming chat UI for ShredAI (100+ customers). Created Claude Code workflows, with custom skills and subagents, that 3 engineers adopted, cutting manual review time by 50%. Shipped bulk proposal editing using parallel AI agents. Mentoring 2 junior engineers.",
   },
   {
-    years: "2025 — now",
+    years: "2025 to now",
     role: "Freelance Web Engineer",
     place: "New York",
-    note: "Built heartsharedesigns.com for a student-run program and launched Ash & Co.'s first online store.",
+    note: "Build Shopify stores and POS setups for small businesses and nonprofits, taking clients from manual orders to full online sales.",
   },
   {
-    years: "2020 — 2024",
+    years: "2020 to 2024",
     role: "Software Engineer",
     place: "OpenAsset",
-    note: "Admin tools, D3 metrics dashboards, and a faster Next.js + GraphQL app.",
+    note: "Led a design-system refactor in Storybook, built D3 system-metrics dashboards, and shipped a Next.js and GraphQL app. Also delivered localization, user management feature across the platform.",
   },
   {
-    years: "2019 — 2020",
+    years: "2019 to 2020",
     role: "Support Engineer",
     place: "OpenAsset",
-    note: "Solved tricky tickets with SQL and wrote scripts that saved 5 hours a week.",
+    note: "Wrote internal scripts that saved the support team 5 hours a week, which got me promoted into engineering within a year.",
   },
   {
     years: "2017 & 2019",
-    role: "B.A. Political Science · SE Immersive",
+    role: "B.A. Political Science · Software Engineering Immersive",
     place: "Hunter College (CUNY) · General Assembly",
     note: "From politics to programming.",
   },
 ];
 
-const projects = [
+const projects: { title: string; type: string; description: string; href?: string }[] = [
   {
     title: "ShredAI",
     type: "AI product",
-    description: "Real-time streaming chat and AI review workflows for 100+ customers.",
-    result: "−50% manual review time",
+    description: "Streaming chat UI for an AI assistant used by 100+ customers.",
   },
   {
     title: "Heartshare Designs",
-    type: "Freelance web",
-    description: "A new digital home for a student-run program, designed and built end to end.",
-    result: "Design + development",
+    type: "Shopify",
+    description:
+      "Took a student-run vocational program from in-person sales and hand-tracked orders to a full online store.",
     href: "https://heartsharedesigns.com",
   },
   {
     title: "Ash & Co.",
     type: "E-commerce",
-    description: "The brand's first online store, bringing a local business online.",
-    result: "First online store",
+    description: "First website and online store for a business that was taking every order by hand.",
+    href: "https://shopashandco.org/",
   },
 ];
 
@@ -92,7 +91,7 @@ const interests = [
   },
   {
     title: "Music",
-    text: "Always on — sometimes the focus, sometimes the reset.",
+    text: "Always on. Sometimes the focus, sometimes the reset.",
     image: "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=700&q=80",
   },
 ];
@@ -159,16 +158,16 @@ function Index() {
       </nav>
 
       <header id="top" className="pb-28 pt-24 md:pb-40 md:pt-36">
-        <p className="hero-line text-sm text-muted-foreground">Software engineer · New York</p>
+        <p className="hero-line text-sm text-muted-foreground">Frontend &amp; Product Engineer · New York · Open to remote</p>
         <h1 className="hero-line mt-6 max-w-3xl font-display text-4xl font-semibold leading-[1.08] tracking-[-0.03em] md:text-6xl">
           Hi, I'm <WaveName text="Sejla" />
           {" "}<span className="font-serif font-normal italic text-muted-foreground">(SHAY-lah)</span>
-          <span className="text-primary">.</span> I build thoughtful software with a{" "}
+          <span className="text-primary">.</span> I build AI products with a{" "}
           <em className="font-serif font-normal italic">human</em> point of view.
         </h1>
         <p className="hero-line mt-8 max-w-lg leading-relaxed text-muted-foreground">
-          Seven years at OpenAsset, from Support Engineer to Software Engineer II — turning ambiguous problems into
-          products people actually want to use.
+          Seven years at OpenAsset, from Support Engineer to Software Engineer II. I helped launch ShredAI to 100+ customers,
+          built the agent workflows my team now runs on, and design every feature around how real users work.
         </p>
       </header>
 
@@ -183,7 +182,7 @@ function Index() {
                     {p.title}
                   </h3>
                   <p className="mt-1 max-h-0 overflow-hidden text-sm text-muted-foreground opacity-0 transition-all duration-300 group-hover:mt-2 group-hover:max-h-12 group-hover:opacity-100 group-focus-visible:max-h-12 group-focus-visible:opacity-100">
-                    {p.description} <span className="text-primary">{p.result}</span>
+                    {p.description}
                   </p>
                 </div>
                 <div className="flex shrink-0 items-center gap-4 text-sm text-muted-foreground">
@@ -222,7 +221,7 @@ function Index() {
                   <span className="hidden text-sm tabular-nums text-muted-foreground sm:block">{job.years}</span>
                   <span className="min-w-0">
                     <span className="font-medium transition-colors group-hover:text-primary">{job.role}</span>
-                    <span className="text-muted-foreground"> — {job.place}</span>
+                    <span className="text-muted-foreground">, {job.place}</span>
                   </span>
                   <span aria-hidden className={`text-lg text-muted-foreground transition-transform duration-300 ${open ? "rotate-45" : ""}`}>+</span>
                 </button>
