@@ -60,6 +60,7 @@ const projects: { title: string; type: string; description: string; href?: strin
     title: "ShredAI",
     type: "AI product",
     description: "Streaming chat UI for an AI assistant used by 100+ customers.",
+    href: "https://openasset.com/platform/shred",
   },
   {
     title: "Heartshare Designs",
@@ -78,10 +79,27 @@ const projects: { title: string; type: string; description: string; href?: strin
 
 const skills = ["TypeScript", "React", "Next.js", "Node.js", "GraphQL", "SQL", "LLM interfaces", "Streaming UI", "Claude Code", "Shopify", "Docker", "Mixpanel"];
 
-const interests = [
+const stats = [
+  { value: "7", unit: "years", label: "at one company, three roles" },
+  { value: "100+", unit: "customers", label: "using the AI product I helped launch" },
+  { value: "50%", unit: "less", label: "manual review time for my team" },
+  { value: "5", unit: "hrs a week", label: "saved for support, with my first scripts" },
+];
+
+const path = ["Politics", "Support", "Engineering"];
+
+function statusFor(hour: number) {
+  if (hour >= 6 && hour < 9) return "probably at the gym";
+  if (hour >= 9 && hour < 18) return "probably shipping something";
+  if (hour >= 18 && hour < 23) return "music on, off duty";
+  return "probably asleep";
+}
+
+const interests: { title: string; text: string; image: string; places?: string[] }[] = [
   {
     title: "Traveling",
     text: "New cities, local food markets, and taking the long way around.",
+    places: ["Thailand", "South Korea", "Croatia", "Guyana", "Czech Republic", "Portugal", "Iceland"],
     image: "https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=700&q=80",
   },
   {
@@ -98,14 +116,24 @@ const interests = [
 
 function NycClock() {
   const [time, setTime] = useState("");
+  const [status, setStatus] = useState("");
   useEffect(() => {
-    const fmt = () =>
-      new Intl.DateTimeFormat("en-US", { hour: "2-digit", minute: "2-digit", timeZone: "America/New_York" }).format(new Date());
-    setTime(fmt());
-    const id = window.setInterval(() => setTime(fmt()), 30000);
+    const tick = () => {
+      const now = new Date();
+      setTime(new Intl.DateTimeFormat("en-US", { hour: "2-digit", minute: "2-digit", timeZone: "America/New_York" }).format(now));
+      const hour = Number(new Intl.DateTimeFormat("en-US", { hour: "numeric", hourCycle: "h23", timeZone: "America/New_York" }).format(now));
+      setStatus(statusFor(hour));
+    };
+    tick();
+    const id = window.setInterval(tick, 30000);
     return () => window.clearInterval(id);
   }, []);
-  return <span className="tabular-nums">NYC {time}</span>;
+  return (
+    <span className="tabular-nums">
+      NYC {time}
+      {status && <span className="hidden md:inline">, {status}</span>}
+    </span>
+  );
 }
 
 function WaveName({ text }: { text: string }) {
@@ -147,6 +175,7 @@ function Index() {
       <nav className="flex items-center justify-between py-8 text-sm">
         <a href="#top" className="font-medium">Sejla Ali</a>
         <div className="flex items-center gap-6 text-muted-foreground">
+          <a href="#story" className="link-underline hidden lg:inline">Story</a>
           <a href="#work" className="link-underline hidden sm:inline">Work</a>
           <a href="#experience" className="link-underline hidden sm:inline">Experience</a>
           <a href="#interests" className="link-underline hidden sm:inline">Interests</a>
@@ -163,13 +192,50 @@ function Index() {
           Hi, I'm <WaveName text="Sejla" />
           {" "}<span className="font-serif font-normal italic text-muted-foreground">(SHAY-lah)</span>
           <span className="text-primary">.</span> I build AI products with a{" "}
-          <em className="font-serif font-normal italic">human</em> point of view.
+          <span className="relative inline-block">
+            <em className="font-serif font-normal italic">human</em>
+            <svg aria-hidden viewBox="0 0 200 12" preserveAspectRatio="none" className="squiggle absolute -bottom-1 left-0 h-3 w-full text-primary">
+              <path d="M2 8 C 30 2, 50 11, 80 6 S 130 2, 160 7 S 190 9, 198 4" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" pathLength={1} />
+            </svg>
+          </span>{" "}
+          point of view.
         </h1>
         <p className="hero-line mt-8 max-w-lg leading-relaxed text-muted-foreground">
           Seven years at OpenAsset, from Support Engineer to Software Engineer II. I helped launch ShredAI to 100+ customers,
           built the agent workflows my team now runs on, and design every feature around how real users work.
         </p>
       </header>
+
+      <section id="story" className="scroll-reveal py-16">
+        <h2 className="mb-6 text-sm text-muted-foreground">The short version</h2>
+        <p className="flex flex-wrap items-baseline gap-x-4 gap-y-1 border-t border-border pt-8 font-display text-3xl font-semibold tracking-[-0.03em] md:text-5xl">
+          {path.map((step, i) => (
+            <span key={step} className="flex items-baseline gap-4">
+              <span className={i === path.length - 1 ? "font-serif font-normal italic text-primary" : "text-muted-foreground/60 line-through decoration-primary decoration-2"}>
+                {step}
+              </span>
+              {i < path.length - 1 && <span aria-hidden className="text-xl text-muted-foreground md:text-3xl">→</span>}
+            </span>
+          ))}
+        </p>
+        <p className="mt-8 max-w-xl text-lg leading-relaxed">
+          I studied political science, then traded policy papers for pull requests. I started out answering support tickets,
+          got tired of solving the same problem twice, and wrote scripts until they made me an engineer.
+          <span className="text-muted-foreground"> I still build that way: start with the person who is stuck.</span>
+        </p>
+        <dl className="mt-14 grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4">
+          {stats.map((s) => (
+            <div key={s.label} className="group border-t border-border pt-4">
+              <dt className="sr-only">{s.label}</dt>
+              <dd>
+                <span className="block font-serif text-6xl italic leading-none transition-colors duration-300 group-hover:text-primary md:text-7xl">{s.value}</span>
+                <span className="mt-2 block text-sm font-medium">{s.unit}</span>
+                <span className="mt-1 block text-sm text-muted-foreground">{s.label}</span>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
 
       <section id="work" className="scroll-reveal py-16">
         <h2 className="mb-6 text-sm text-muted-foreground">Selected work</h2>
@@ -259,7 +325,19 @@ function Index() {
               <h3 className={`font-serif text-4xl italic transition-all duration-300 md:text-5xl ${hovered !== null && hovered !== i ? "opacity-30" : ""} group-hover:text-primary`}>
                 {it.title}
               </h3>
-              <p className="text-muted-foreground">{it.text}</p>
+              <div className="min-w-0">
+                <p className="text-muted-foreground">{it.text}</p>
+                {it.places && (
+                  <ul aria-label="Places I've been" className="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-sm">
+                    {it.places.map((place, n) => (
+                      <li key={place} className="flex items-center gap-3">
+                        {place}
+                        {n < (it.places?.length ?? 0) - 1 && <span aria-hidden className="text-primary">·</span>}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
             </li>
           ))}
         </ul>
@@ -281,27 +359,30 @@ function Index() {
       </section>
 
       <section id="contact" className="scroll-reveal pb-12 pt-24">
-        <h2 className="font-display text-4xl font-semibold tracking-[-0.03em] md:text-6xl">
-          Have a good problem? <em className="font-serif font-normal italic text-primary">Let's talk.</em>
+        <div className="rounded-3xl bg-foreground px-6 py-14 text-background md:px-14 md:py-20">
+        <p className="text-sm text-background/60">Say hi</p>
+        <h2 className="mt-4 font-display text-4xl font-semibold tracking-[-0.03em] md:text-6xl">
+          Have a good problem? <em className="font-serif font-normal italic text-primary-soft">Let's talk.</em>
         </h2>
         <div className="mt-10 flex flex-wrap items-center gap-3">
           <button
             type="button"
             onClick={copyEmail}
-            className="group relative overflow-hidden rounded-full bg-foreground px-6 py-3 text-sm text-background transition-transform active:scale-95"
+            className="group relative overflow-hidden rounded-full bg-background px-6 py-3 text-sm text-foreground transition-transform active:scale-95"
           >
             <span className={`block transition-transform duration-300 ${copied ? "-translate-y-8" : ""}`}>sejlaali@gmail.com</span>
             <span className={`absolute inset-0 flex items-center justify-center transition-transform duration-300 ${copied ? "" : "translate-y-8"}`}>Copied ✓</span>
           </button>
-          <a href="mailto:sejlaali@gmail.com" className="rounded-full border border-border px-6 py-3 text-sm transition-colors hover:border-primary hover:text-primary">
+          <a href="mailto:sejlaali@gmail.com" className="rounded-full border border-background/30 px-6 py-3 text-sm transition-colors hover:border-primary-soft hover:text-primary-soft">
             Send email
           </a>
-          <a href="https://linkedin.com/in/sejlaali" target="_blank" rel="noreferrer" className="rounded-full border border-border px-6 py-3 text-sm transition-colors hover:border-primary hover:text-primary">
+          <a href="https://linkedin.com/in/sejlaali" target="_blank" rel="noreferrer" className="rounded-full border border-background/30 px-6 py-3 text-sm transition-colors hover:border-primary-soft hover:text-primary-soft">
             LinkedIn ↗
           </a>
         </div>
-        <footer className="mt-28 flex justify-between border-t border-border pt-6 text-xs text-muted-foreground">
-          <p>© {new Date().getFullYear()} Sejla Ali</p>
+        </div>
+        <footer className="mt-16 flex justify-between gap-4 border-t border-border pt-6 text-xs text-muted-foreground">
+          <p>© {new Date().getFullYear()} Sejla Ali · Made in New York, between sets</p>
           <a href="#top" className="link-underline">Back to top ↑</a>
         </footer>
       </section>

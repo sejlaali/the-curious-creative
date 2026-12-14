@@ -45,6 +45,7 @@
   --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-primary-soft: var(--primary-soft);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
@@ -88,6 +89,7 @@
   --popover-foreground: oklch(0.25 0.03 50);
   --primary: oklch(0.6 0.13 42);
   --primary-foreground: oklch(0.985 0.012 90);
+  --primary-soft: oklch(0.78 0.1 48);
   --secondary: oklch(0.88 0.12 95);
   --secondary-foreground: oklch(0.25 0.03 50);
   --muted: oklch(0.925 0.012 50);
@@ -127,6 +129,7 @@
   --popover-foreground: oklch(0.984 0.003 247.858);
   --primary: oklch(0.929 0.013 255.508);
   --primary-foreground: oklch(0.208 0.042 265.755);
+  --primary-soft: oklch(0.78 0.1 48);
   --secondary: oklch(0.279 0.041 260.031);
   --secondary-foreground: oklch(0.984 0.003 247.858);
   --muted: oklch(0.279 0.041 260.031);
@@ -221,3 +224,7 @@ html { scroll-behavior: smooth; }
 .wave:hover > span { transform: translateY(-0.12em); color: var(--primary); }
 @keyframes pulse-dot { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
 @media (prefers-reduced-motion: no-preference) { .pulse-dot { animation: pulse-dot 2s ease-in-out infinite; } }
+
+.squiggle path { stroke-dasharray: 1; stroke-dashoffset: 0; }
+@keyframes squiggle-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: no-preference) { .squiggle path { animation: squiggle-draw 0.9s 0.9s cubic-bezier(0.65, 0, 0.35, 1) both; } }
