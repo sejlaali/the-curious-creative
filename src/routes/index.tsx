@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
+import resumeAsset from "@/assets/Sejla_Ali_Resume.pdf.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -78,15 +79,6 @@ const projects: { title: string; type: string; description: string; href?: strin
 ];
 
 const skills = ["TypeScript", "React", "Next.js", "Node.js", "GraphQL", "SQL", "LLM interfaces", "Streaming UI", "Claude Code", "Shopify", "Docker", "Mixpanel"];
-
-const stats = [
-  { value: "7", unit: "years", label: "at one company, three roles" },
-  { value: "100+", unit: "customers", label: "using the AI product I helped launch" },
-  { value: "50%", unit: "less", label: "manual review time for my team" },
-  { value: "5", unit: "hrs a week", label: "saved for support, with my first scripts" },
-];
-
-const path = ["Politics", "Support", "Engineering"];
 
 function statusFor(hour: number) {
   if (hour >= 6 && hour < 9) return "probably at the gym";
@@ -175,7 +167,6 @@ function Index() {
       <nav className="flex items-center justify-between py-8 text-sm">
         <a href="#top" className="font-medium">Sejla Ali</a>
         <div className="flex items-center gap-6 text-muted-foreground">
-          <a href="#story" className="link-underline hidden lg:inline">Story</a>
           <a href="#work" className="link-underline hidden sm:inline">Work</a>
           <a href="#experience" className="link-underline hidden sm:inline">Experience</a>
           <a href="#interests" className="link-underline hidden sm:inline">Interests</a>
@@ -205,37 +196,6 @@ function Index() {
           built the agent workflows my team now runs on, and design every feature around how real users work.
         </p>
       </header>
-
-      <section id="story" className="scroll-reveal py-16">
-        <h2 className="mb-6 text-sm text-muted-foreground">The short version</h2>
-        <p className="flex flex-wrap items-baseline gap-x-4 gap-y-1 border-t border-border pt-8 font-display text-3xl font-semibold tracking-[-0.03em] md:text-5xl">
-          {path.map((step, i) => (
-            <span key={step} className="flex items-baseline gap-4">
-              <span className={i === path.length - 1 ? "font-serif font-normal italic text-primary" : "text-muted-foreground/60 line-through decoration-primary decoration-2"}>
-                {step}
-              </span>
-              {i < path.length - 1 && <span aria-hidden className="text-xl text-muted-foreground md:text-3xl">→</span>}
-            </span>
-          ))}
-        </p>
-        <p className="mt-8 max-w-xl text-lg leading-relaxed">
-          I studied political science, then traded policy papers for pull requests. I started out answering support tickets,
-          got tired of solving the same problem twice, and wrote scripts until they made me an engineer.
-          <span className="text-muted-foreground"> I still build that way: start with the person who is stuck.</span>
-        </p>
-        <dl className="mt-14 grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4">
-          {stats.map((s) => (
-            <div key={s.label} className="group border-t border-border pt-4">
-              <dt className="sr-only">{s.label}</dt>
-              <dd>
-                <span className="block font-serif text-6xl italic leading-none transition-colors duration-300 group-hover:text-primary md:text-7xl">{s.value}</span>
-                <span className="mt-2 block text-sm font-medium">{s.unit}</span>
-                <span className="mt-1 block text-sm text-muted-foreground">{s.label}</span>
-              </dd>
-            </div>
-          ))}
-        </dl>
-      </section>
 
       <section id="work" className="scroll-reveal py-16">
         <h2 className="mb-6 text-sm text-muted-foreground">Selected work</h2>
@@ -375,6 +335,9 @@ function Index() {
           </button>
           <a href="mailto:sejlaali@gmail.com" className="rounded-full border border-background/30 px-6 py-3 text-sm transition-colors hover:border-primary-soft hover:text-primary-soft">
             Send email
+          </a>
+          <a href={resumeAsset.url} target="_blank" rel="noreferrer" className="rounded-full border border-background/30 px-6 py-3 text-sm transition-colors hover:border-primary-soft hover:text-primary-soft">
+            Resume (PDF) ↗
           </a>
           <a href="https://linkedin.com/in/sejlaali" target="_blank" rel="noreferrer" className="rounded-full border border-background/30 px-6 py-3 text-sm transition-colors hover:border-primary-soft hover:text-primary-soft">
             LinkedIn ↗
