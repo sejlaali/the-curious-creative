@@ -5,16 +5,16 @@ import resumeAsset from "@/assets/Sejla_Ali_Resume.pdf.asset.json";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Sejla Ali · Frontend & Product Engineer, New York" },
+      { title: "Sejla Ali · UI & Product Engineer, New York" },
       {
         name: "description",
         content:
-          "Sejla Ali is a New York software engineer building thoughtful AI products, digital experiences and tools with tangible impact.",
+          "Sejla Ali is a New York UI and product engineer building human-centered AI interfaces and turning manual workflows into usable digital products.",
       },
-      { property: "og:title", content: "Sejla Ali · Frontend & Product Engineer, New York" },
+      { property: "og:title", content: "Sejla Ali · UI & Product Engineer, New York" },
       {
         property: "og:description",
-        content: "Thoughtful software. Tangible impact. Explore Sejla's work, experience and life beyond the screen.",
+        content: "The interface, the workflow, and the outcome. Explore Sejla's UI engineering work and product perspective.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -56,12 +56,16 @@ const jobs = [
   },
 ];
 
-const projects: { title: string; type: string; description: string; href?: string }[] = [
+const projects = [
   {
     title: "ShredAI",
     type: "AI product",
     description: "Streaming chat UI for an AI assistant used by 100+ customers.",
     href: "https://openasset.com/platform/shred",
+    why: "Bring an AI assistant into a real customer-facing product.",
+    contribution: "Built the real-time streaming chat interface.",
+    outcome: "Helped launch ShredAI to 100+ customers.",
+    flow: ["Customer message", "Streaming AI response", "Ongoing conversation"],
   },
   {
     title: "Heartshare Designs",
@@ -69,12 +73,20 @@ const projects: { title: string; type: string; description: string; href?: strin
     description:
       "Took a student-run vocational program from in-person sales and hand-tracked orders to a full online store.",
     href: "https://heartsharedesigns.com",
+    why: "A student-run vocational program relied on in-person sales and hand-tracked orders.",
+    contribution: "Built a Shopify store to move the program's sales online.",
+    outcome: "A full online store in place of an in-person-only sales process.",
+    flow: ["In-person sales", "Hand-tracked orders", "Online store"],
   },
   {
     title: "Ash & Co.",
     type: "E-commerce",
     description: "First website and online store for a business that was taking every order by hand.",
     href: "https://shopashandco.org/",
+    why: "The business was taking every order by hand and had no online store.",
+    contribution: "Built its first website and online store.",
+    outcome: "An online sales channel for a previously manual business.",
+    flow: ["Manual orders", "First website", "Online sales"],
   },
 ];
 
@@ -178,7 +190,7 @@ function Index() {
       </nav>
 
       <header id="top" className="pb-28 pt-24 md:pb-40 md:pt-36">
-        <p className="hero-line text-sm text-muted-foreground">Frontend &amp; Product Engineer · New York · Open to remote</p>
+        <p className="hero-line text-sm text-muted-foreground">UI &amp; Product Engineer · New York · Open to remote</p>
         <h1 className="hero-line mt-6 max-w-3xl font-display text-4xl font-semibold leading-[1.08] tracking-[-0.03em] md:text-6xl">
           Hi, I'm <WaveName text="Sejla" />
           {" "}<span className="font-serif font-normal italic text-muted-foreground">(SHAY-lah)</span>
@@ -192,43 +204,63 @@ function Index() {
           point of view.
         </h1>
         <p className="hero-line mt-8 max-w-lg leading-relaxed text-muted-foreground">
-          Seven years at OpenAsset, from Support Engineer to Software Engineer II. I helped launch ShredAI to 100+ customers,
-          built the agent workflows my team now runs on, and design every feature around how real users work.
+          Seven years at OpenAsset, from Support Engineer to Software Engineer II. I helped launch ShredAI to 100+ customers.
+          My focus is the interface: how people move through a product, where they get stuck, and how feedback shapes what comes next.
         </p>
       </header>
 
       <section id="work" className="scroll-reveal py-16">
-        <h2 className="mb-6 text-sm text-muted-foreground">Selected work</h2>
+        <h2 className="mb-3 text-sm text-muted-foreground">Selected work</h2>
+        <p className="mb-8 max-w-xl font-serif text-3xl italic md:text-4xl">The interface is only half the story.</p>
         <ul className="border-t border-border">
-          {projects.map((p) => {
-            const inner = (
-              <>
-                <div className="min-w-0">
-                  <h3 className="font-display text-2xl font-semibold tracking-[-0.02em] transition-transform duration-300 group-hover:translate-x-2 md:text-3xl">
-                    {p.title}
-                  </h3>
-                  <p className="mt-1 max-h-0 overflow-hidden text-sm text-muted-foreground opacity-0 transition-all duration-300 group-hover:mt-2 group-hover:max-h-12 group-hover:opacity-100 group-focus-visible:max-h-12 group-focus-visible:opacity-100">
-                    {p.description}
-                  </p>
-                </div>
-                <div className="flex shrink-0 items-center gap-4 text-sm text-muted-foreground">
-                  <span className="hidden sm:inline">{p.type}</span>
-                  <span aria-hidden className="inline-block transition-transform duration-300 group-hover:rotate-45 group-hover:text-primary">↗</span>
-                </div>
-              </>
-            );
-            const cls = "group flex items-start justify-between gap-6 py-6 outline-hidden";
-            return (
-              <li key={p.title} className="border-b border-border">
-                {p.href ? (
-                  <a href={p.href} target="_blank" rel="noreferrer" className={cls}>{inner}</a>
-                ) : (
-                  <div tabIndex={0} className={cls}>{inner}</div>
-                )}
-              </li>
-            );
-          })}
+          {projects.map((p, i) => (
+            <li key={p.title} className="border-b border-border py-9 md:py-12">
+              <div className="mb-5 flex items-center gap-3 text-xs text-muted-foreground">
+                <span className="tabular-nums text-primary">0{i + 1}</span>
+                <span>{p.type}</span>
+              </div>
+              <a href={p.href} target="_blank" rel="noreferrer" className="group flex items-start justify-between gap-6 outline-hidden">
+                <h3 className="font-display text-2xl font-semibold tracking-[-0.02em] transition-transform duration-300 group-hover:translate-x-2 md:text-3xl">{p.title}</h3>
+                <span aria-hidden className="text-xl text-muted-foreground transition-transform duration-300 group-hover:rotate-45 group-hover:text-primary">↗</span>
+              </a>
+              <p className="mt-3 max-w-xl text-muted-foreground">{p.description}</p>
+              <div className="mt-7 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs" aria-label={`${p.title} workflow`}>
+                {p.flow.map((step, n) => (
+                  <span key={step} className="flex items-center gap-3">
+                    <span className="rounded-full border border-border px-3 py-1.5">{step}</span>
+                    {n < p.flow.length - 1 && <span aria-hidden className="text-primary">→</span>}
+                  </span>
+                ))}
+              </div>
+              <dl className="mt-8 grid gap-6 text-sm sm:grid-cols-3">
+                {[{ label: "Why it mattered", text: p.why }, { label: "My contribution", text: p.contribution }, { label: "End result", text: p.outcome }].map((item) => (
+                  <div key={item.label}>
+                    <dt className="mb-2 font-medium">{item.label}</dt>
+                    <dd className="leading-relaxed text-muted-foreground">{item.text}</dd>
+                  </div>
+                ))}
+              </dl>
+            </li>
+          ))}
         </ul>
+      </section>
+
+      <section className="scroll-reveal py-16" aria-labelledby="approach-heading">
+        <h2 id="approach-heading" className="text-sm text-muted-foreground">How I think about UI</h2>
+        <p className="mt-4 max-w-2xl font-serif text-3xl italic md:text-4xl">Start with the person, not the component.</p>
+        <div className="mt-8 grid gap-8 sm:grid-cols-2">
+          {[
+            { title: "01 · Understand the friction", text: "What is the person trying to do? Where does the current experience get in their way? Feedback gives the problem a human context." },
+            { title: "02 · Talk through the workflow", text: "Map the steps, discuss the trade-offs, and make the why clear before deciding what the interface should be." },
+            { title: "03 · Build the interaction", text: "Turn the product intent into a working UI. The in-between states matter as much as the finished screen." },
+            { title: "04 · Look at the result", text: "Does it help someone finish the task? Use what happens after release to decide what needs another iteration." },
+          ].map((step) => (
+            <div key={step.title} className="border-t border-border pt-5">
+              <h3 className="text-sm font-medium">{step.title}</h3>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{step.text}</p>
+            </div>
+          ))}
+        </div>
       </section>
 
       <section id="experience" className="scroll-reveal py-16">
@@ -336,8 +368,8 @@ function Index() {
           <a href="mailto:sejlaali@gmail.com" className="rounded-full border border-background/30 px-6 py-3 text-sm transition-colors hover:border-primary-soft hover:text-primary-soft">
             Send email
           </a>
-          <a href={resumeAsset.url} target="_blank" rel="noreferrer" className="rounded-full border border-background/30 px-6 py-3 text-sm transition-colors hover:border-primary-soft hover:text-primary-soft">
-            Resume (PDF) ↗
+          <a href={resumeAsset.url} download="Sejla_Ali_Resume.pdf" className="rounded-full border border-background/30 px-6 py-3 text-sm transition-colors hover:border-primary-soft hover:text-primary-soft">
+            Resume (PDF) ↓
           </a>
           <a href="https://linkedin.com/in/sejlaali" target="_blank" rel="noreferrer" className="rounded-full border border-background/30 px-6 py-3 text-sm transition-colors hover:border-primary-soft hover:text-primary-soft">
             LinkedIn ↗

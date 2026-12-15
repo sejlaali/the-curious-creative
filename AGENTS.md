@@ -32,3 +32,4 @@ use the editor.
 ## Decisions
 - Portfolio is a single page in src/routes/index.tsx with content arrays at the top; why: easy to edit.
 - Design tokens and fonts live in src/styles.css; why: one design system.
+- Fixed resume delivery uses the asset pointer in a same-origin download link without a new-tab target; why: avoid preview popup restrictions.
