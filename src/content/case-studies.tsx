@@ -119,8 +119,8 @@ export const caseStudies: CaseStudy[] = [
     ],
     solution: {
       intro:
-        "A small, original prototype of the core interaction: a multi-chat assistant that streams its responses. It uses fictional content and is not the real product.",
-      demonstrates: ["A realistic conversation", "Progressively streamed responses", "Starting a new chat", "Switching between chats", "Suggested prompts and contextual actions"],
+        "A short loop of the core interaction: picking a suggested prompt, watching the reply stream in, refining it, and starting a new conversation. It's an original recreation with fictional content, not the real product.",
+      demonstrates: ["Suggested prompts", "Streamed responses", "Contextual actions", "Multiple conversations"],
     },
     technical: {
       stack: ["React", "TypeScript", "GraphQL subscriptions", "Apollo Client"],
@@ -213,8 +213,8 @@ export const caseStudies: CaseStudy[] = [
     ],
     solution: {
       intro:
-        "An original prototype of an integration setup flow with a fictional document provider. It shows the interaction patterns, not the real product or its implementation.",
-      demonstrates: ["A multi-step setup flow", "Connecting a fictional provider", "Connection status", "Success and error feedback", "A simple view of connected documents"],
+        "A short loop of the setup flow: connecting a fictional document provider, choosing folders, syncing, and seeing what's connected. It shows the interaction pattern, not the real product or its implementation.",
+      demonstrates: ["A multi-step setup flow", "Connection status", "Sync progress", "Connected documents"],
     },
     technical: {
       stack: ["React", "TypeScript", "GraphQL", "Third-party APIs"],
@@ -306,8 +306,8 @@ export const caseStudies: CaseStudy[] = [
     ],
     solution: {
       intro:
-        "An original prototype of a bulk-editing workflow on fictional proposal content. It demonstrates the interaction pattern, not the real product.",
-      demonstrates: ["A list of fictional proposal content", "Selecting multiple items", "A bulk edit action", "A review step", "Confirmation and feedback"],
+        "A short loop of the bulk-editing workflow on fictional proposal content: select, edit together, review, apply. It demonstrates the interaction pattern, not the real product.",
+      demonstrates: ["Selecting multiple items", "A bulk edit action", "A review step", "Confirmation"],
     },
     technical: {
       stack: ["React", "TypeScript", "GraphQL", "Claude Code subagents"],
