@@ -116,7 +116,7 @@ export function ChatDemo() {
           <div className="flex min-h-0 flex-1 flex-col justify-end gap-4 overflow-hidden px-4 py-4 sm:px-5">
             {fresh ? (
               <div className="flex h-full flex-col items-center justify-center text-center">
-                <span className="grid h-10 w-10 place-items-center rounded-2xl bg-blush font-serif text-lg italic text-primary">
+                <span className="grid h-10 w-10 place-items-center rounded-2xl bg-muted font-serif text-lg italic text-primary">
                   ✦
                 </span>
                 <p className="mt-3 font-display text-base font-medium tracking-[-0.02em]">
@@ -127,7 +127,7 @@ export function ChatDemo() {
                     <span
                       key={s}
                       ref={i === 0 ? target("chip") : undefined}
-                      className={`rounded-2xl border bg-card px-3.5 py-2 text-xs ${i === 0 && t > 600 && t < T.send1 ? "border-primary/60 bg-blush/40" : "border-border"}`}
+                      className={`rounded-2xl border bg-card px-3.5 py-2 text-xs ${i === 0 && t > 600 && t < T.send1 ? "border-primary/60 bg-card" : "border-border"}`}
                     >
                       {s}
                     </span>
@@ -238,7 +238,7 @@ function Action({
   return (
     <span
       ref={ref}
-      className={`rounded-full border px-2.5 py-1 text-[11px] ${hot ? "border-primary/60 bg-blush/40 text-foreground" : "border-border text-muted-foreground"}`}
+      className={`rounded-full border px-2.5 py-1 text-[11px] ${hot ? "border-primary/60 bg-card text-foreground" : "border-border text-muted-foreground"}`}
     >
       {children}
     </span>

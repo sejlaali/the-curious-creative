@@ -95,7 +95,7 @@ const interests = [
   {
     title: "Traveling",
     text: "New cities, local food markets, and taking the long way around.",
-    places: ["Thailand", "South Korea", "Croatia", "Guyana", "Czech Republic", "Portugal", "Iceland"],
+    places: ["Thailand", "South Korea", "Croatia", "Guyana", "Czech Republic", "Portugal", "Iceland", "Costa Rica", "Kosovo", "London", "France", "Germany", "Spain", "Montenegro", "Bosnia", "Mexico"],
     image: "https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=700&q=80",
     alt: "A traveler looking at a map",
   },

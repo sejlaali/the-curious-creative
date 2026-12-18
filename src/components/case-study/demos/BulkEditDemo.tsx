@@ -64,9 +64,9 @@ const ROWS: { id: number; title: string; proposal: string; owner: string; status
 
 const statusTone: Record<Status, string> = {
   Draft: "bg-muted text-muted-foreground",
-  "In review": "bg-secondary text-secondary-foreground",
+  "In review": "border border-foreground/25 text-foreground",
   Approved: "bg-[oklch(0.9_0.07_155)] text-[oklch(0.35_0.08_155)]",
-  Submitted: "bg-accent text-accent-foreground",
+  Submitted: "bg-foreground/10 text-foreground",
 };
 
 export function BulkEditDemo() {
@@ -127,7 +127,7 @@ export function BulkEditDemo() {
                     Draft
                   </span>
                   <span>→</span>
-                  <span className="rounded-full bg-blush px-2 py-0.5 font-medium">In review</span>
+                  <span className="rounded-full bg-muted px-2 py-0.5 font-medium">In review</span>
                 </li>
               ))}
             </ul>
@@ -171,7 +171,7 @@ export function BulkEditDemo() {
             return (
               <li
                 key={row.id}
-                className={`flex items-center gap-3 border-b border-border px-4 py-2.5 transition-colors duration-500 sm:px-5 ${isSelected ? "bg-primary/10" : changed && t < DURATION - 2500 ? "bg-secondary/60" : ""}`}
+                className={`flex items-center gap-3 border-b border-border px-4 py-2.5 transition-colors duration-500 sm:px-5 ${isSelected ? "bg-primary/10" : changed && t < DURATION - 2500 ? "bg-muted" : ""}`}
               >
                 <span
                   ref={row.id === 4 ? target("row-4") : undefined}

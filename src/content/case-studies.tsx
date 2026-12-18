@@ -1,5 +1,9 @@
 import type { ReactNode } from "react";
-import { BulkEditPreview, IntegrationPreview, ShredAIPreview } from "@/components/case-study/previews";
+import {
+  BulkEditPreview,
+  IntegrationPreview,
+  ShredAIPreview,
+} from "@/components/case-study/previews";
 
 /**
  * Case-study content lives here so copy can be edited without touching layout.
@@ -38,7 +42,7 @@ export type CaseStudy = {
   challenge: { intro: ReactNode; points: ReactNode[] };
   role: { owned: ReactNode[]; collaborated: ReactNode };
   decisions: Decision[];
-  solution: { intro: ReactNode; demonstrates: string[] };
+  solution: { intro: ReactNode };
   technical: { stack: string[]; considerations: Decision[] };
   reflection: { learned: ReactNode; next: ReactNode };
 };
@@ -51,7 +55,7 @@ export const caseStudies: CaseStudy[] = [
     name: "ShredAI",
     headline: { before: "Building a ", emphasis: "real-time", after: " AI experience." },
     type: "AI product · UI engineering",
-    theme: "bg-blush",
+    theme: "bg-muted",
     cardSummary:
       "An AI writing assistant for proposals and pursuits. I built the streaming, multi-chat interface that makes working with AI feel responsive and intuitive, not like a basic chatbot.",
     summary:
@@ -70,9 +74,10 @@ export const caseStudies: CaseStudy[] = [
     Preview: () => <ShredAIPreview size="lg" />,
     overview: (
       <>
-        Writing proposals is slow, repetitive, and high-stakes. ShredAI is an AI assistant that helps teams draft and refine
-        proposal and pursuit content, and it reached 100+ customers. My work focused on the experience of working <em>with</em>{" "}
-        the AI: asking, waiting, reading, refining, and coming back later.
+        Writing proposals is slow, repetitive, and high-stakes. ShredAI is an AI assistant that
+        helps teams draft and refine proposal and pursuit content, and it reached 100+ customers. My
+        work focused on the experience of working <em>with</em> the AI: asking, waiting, reading,
+        refining, and coming back later.
       </>
     ),
     challenge: {
@@ -111,8 +116,8 @@ export const caseStudies: CaseStudy[] = [
         title: "Design the in-between states",
         body: (
           <>
-            Most of the experience happens between “sent” and “done”. Each state got a clear visual: thinking, streaming, complete,
-            and failed with a way to retry.
+            Most of the experience happens between “sent” and “done”. Each state got a clear visual:
+            thinking, streaming, complete, and failed with a way to retry.
           </>
         ),
       },
@@ -120,7 +125,6 @@ export const caseStudies: CaseStudy[] = [
     solution: {
       intro:
         "A short loop of the core interaction: picking a suggested prompt, watching the reply stream in, refining it, and starting a new conversation. It's an original recreation with fictional content, not the real product.",
-      demonstrates: ["Suggested prompts", "Streamed responses", "Contextual actions", "Multiple conversations"],
     },
     technical: {
       stack: ["React", "TypeScript", "GraphQL subscriptions", "Apollo Client"],
@@ -152,7 +156,7 @@ export const caseStudies: CaseStudy[] = [
     name: "Egnyte & SharePoint",
     headline: { before: "Making document integrations ", emphasis: "easier", after: " to trust." },
     type: "Integrations · Workflow design",
-    theme: "bg-accent",
+    theme: "bg-muted",
     cardSummary:
       "Bringing documents from Egnyte and SharePoint into ShredAI, so everything lives in one place. A story about clear setup steps, honest status, and feedback people can act on.",
     summary:
@@ -171,13 +175,15 @@ export const caseStudies: CaseStudy[] = [
     Preview: () => <IntegrationPreview />,
     overview: (
       <>
-        Teams keep their documents in tools like Egnyte and SharePoint. These integrations pull relevant documents from a
-        customer's Egnyte or SharePoint site into ShredAI, so all of their documents live in one place. That only saves time if
-        setup is understandable and people can tell what is actually connected.
+        Teams keep their documents in tools like Egnyte and SharePoint. These integrations pull
+        relevant documents from a customer's Egnyte or SharePoint site into ShredAI, so all of their
+        documents live in one place. That only saves time if setup is understandable and people can
+        tell what is actually connected.
       </>
     ),
     challenge: {
-      intro: "Integrations fail quietly. The difficulty is rarely one screen; it's the gaps between steps.",
+      intro:
+        "Integrations fail quietly. The difficulty is rarely one screen; it's the gaps between steps.",
       points: [
         "Setup touches accounts, permissions, and folders that live in another system.",
         "Setup tends to happen once, so nobody builds up muscle memory for it.",
@@ -214,7 +220,6 @@ export const caseStudies: CaseStudy[] = [
     solution: {
       intro:
         "A short loop of the setup flow: connecting a fictional document provider, choosing folders, syncing, and seeing what's connected. It shows the interaction pattern, not the real product or its implementation.",
-      demonstrates: ["A multi-step setup flow", "Connection status", "Sync progress", "Connected documents"],
     },
     technical: {
       stack: ["React", "TypeScript", "GraphQL", "Third-party APIs"],
@@ -246,7 +251,7 @@ export const caseStudies: CaseStudy[] = [
     name: "Bulk proposal editing",
     headline: { before: "Making proposal editing ", emphasis: "more efficient." },
     type: "Workflow design · UI engineering",
-    theme: "bg-secondary",
+    theme: "bg-muted",
     cardSummary:
       "Editing many proposal items at once without losing track. A balance of speed, clarity, and control, with a review step before anything changes.",
     summary:
@@ -265,12 +270,14 @@ export const caseStudies: CaseStudy[] = [
     Preview: () => <BulkEditPreview />,
     overview: (
       <>
-        Updating the same detail across dozens of proposal items, one at a time, is slow and easy to get wrong. I planned and
-        shipped bulk editing for multiple proposals, so people can make the same change across many items at once.
+        Updating the same detail across dozens of proposal items, one at a time, is slow and easy to
+        get wrong. I planned and shipped bulk editing for multiple proposals, so people can make the
+        same change across many items at once.
       </>
     ),
     challenge: {
-      intro: "Bulk actions are powerful, and that's exactly the problem: a mistake is also made in bulk.",
+      intro:
+        "Bulk actions are powerful, and that's exactly the problem: a mistake is also made in bulk.",
       points: [
         "Large sets of content are hard to scan, so it's easy to miss what's selected.",
         "Repetitive edits are tedious, but people still need to trust each change.",
@@ -284,7 +291,8 @@ export const caseStudies: CaseStudy[] = [
         "Worked through which kinds of data could be edited in bulk, and how to show people what they were changing.",
         "Used Claude Code subagents to turn the plan into tickets and work them in parallel.",
       ],
-      collaborated: "A small team, working closely with product design on how the workflow should feel.",
+      collaborated:
+        "A small team, working closely with product design on how the workflow should feel.",
     },
     decisions: [
       {
@@ -307,7 +315,6 @@ export const caseStudies: CaseStudy[] = [
     solution: {
       intro:
         "A short loop of the bulk-editing workflow on fictional proposal content: select, edit together, review, apply. It demonstrates the interaction pattern, not the real product.",
-      demonstrates: ["Selecting multiple items", "A bulk edit action", "A review step", "Confirmation"],
     },
     technical: {
       stack: ["React", "TypeScript", "GraphQL", "Claude Code subagents"],

@@ -9,7 +9,7 @@ export function ShredAIPreview({ size = "md" }: { size?: "md" | "lg" }) {
       <div className="rotate-[-2deg] rounded-2xl border border-foreground/10 bg-card p-4 shadow-elegant">
         <div className="flex items-center gap-2 border-b border-border pb-3">
           <span className="h-2 w-2 rounded-full bg-primary" />
-          <span className="h-2 w-2 rounded-full bg-secondary" />
+          <span className="h-2 w-2 rounded-full bg-foreground/15" />
           <span className="ml-auto text-[10px] text-muted-foreground">Streaming conversation</span>
         </div>
         <div className="mt-4 grid grid-cols-[3.5rem_1fr] gap-3">
@@ -65,13 +65,13 @@ export function IntegrationPreview() {
           <span className="rounded-full bg-muted px-2.5 py-1 text-muted-foreground">Step 3 of 3</span>
         </div>
         <div className="mt-4 flex items-center justify-center gap-3">
-          <span className="grid h-11 w-11 place-items-center rounded-xl bg-secondary font-display text-xs font-semibold">Fb</span>
+          <span className="grid h-11 w-11 place-items-center rounded-xl bg-muted font-display text-xs font-semibold">Fb</span>
           <span className="flex items-center gap-1">
             <span className="h-1 w-1 rounded-full bg-primary" />
             <span className="h-1 w-1 rounded-full bg-primary/70" />
             <span className="h-1 w-1 rounded-full bg-primary/40" />
           </span>
-          <span className="grid h-11 w-11 place-items-center rounded-xl bg-accent font-display text-xs font-semibold">Cn</span>
+          <span className="grid h-11 w-11 place-items-center rounded-xl bg-muted font-display text-xs font-semibold">Cn</span>
         </div>
         <ol className="mt-4 space-y-2">
           {steps.map((step, index) => (
