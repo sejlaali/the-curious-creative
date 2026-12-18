@@ -10,33 +10,77 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as WorkBulkProposalEditingRouteImport } from './routes/work/bulk-proposal-editing'
+import { Route as WorkDocumentIntegrationsRouteImport } from './routes/work/document-integrations'
+import { Route as WorkShredaiRouteImport } from './routes/work/shredai'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WorkBulkProposalEditingRoute = WorkBulkProposalEditingRouteImport.update({
+  id: '/work/bulk-proposal-editing',
+  path: '/work/bulk-proposal-editing',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorkDocumentIntegrationsRoute =
+  WorkDocumentIntegrationsRouteImport.update({
+    id: '/work/document-integrations',
+    path: '/work/document-integrations',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const WorkShredaiRoute = WorkShredaiRouteImport.update({
+  id: '/work/shredai',
+  path: '/work/shredai',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/work/bulk-proposal-editing': typeof WorkBulkProposalEditingRoute
+  '/work/document-integrations': typeof WorkDocumentIntegrationsRoute
+  '/work/shredai': typeof WorkShredaiRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/work/bulk-proposal-editing': typeof WorkBulkProposalEditingRoute
+  '/work/document-integrations': typeof WorkDocumentIntegrationsRoute
+  '/work/shredai': typeof WorkShredaiRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/work/bulk-proposal-editing': typeof WorkBulkProposalEditingRoute
+  '/work/document-integrations': typeof WorkDocumentIntegrationsRoute
+  '/work/shredai': typeof WorkShredaiRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/work/bulk-proposal-editing'
+    | '/work/document-integrations'
+    | '/work/shredai'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/work/bulk-proposal-editing'
+    | '/work/document-integrations'
+    | '/work/shredai'
+  id:
+    | '__root__'
+    | '/'
+    | '/work/bulk-proposal-editing'
+    | '/work/document-integrations'
+    | '/work/shredai'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  WorkBulkProposalEditingRoute: typeof WorkBulkProposalEditingRoute
+  WorkDocumentIntegrationsRoute: typeof WorkDocumentIntegrationsRoute
+  WorkShredaiRoute: typeof WorkShredaiRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +92,35 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/work/bulk-proposal-editing': {
+      id: '/work/bulk-proposal-editing'
+      path: '/work/bulk-proposal-editing'
+      fullPath: '/work/bulk-proposal-editing'
+      preLoaderRoute: typeof WorkBulkProposalEditingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/work/document-integrations': {
+      id: '/work/document-integrations'
+      path: '/work/document-integrations'
+      fullPath: '/work/document-integrations'
+      preLoaderRoute: typeof WorkDocumentIntegrationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/work/shredai': {
+      id: '/work/shredai'
+      path: '/work/shredai'
+      fullPath: '/work/shredai'
+      preLoaderRoute: typeof WorkShredaiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  WorkBulkProposalEditingRoute: WorkBulkProposalEditingRoute,
+  WorkDocumentIntegrationsRoute: WorkDocumentIntegrationsRoute,
+  WorkShredaiRoute: WorkShredaiRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

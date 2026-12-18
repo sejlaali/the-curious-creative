@@ -1,6 +1,8 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { Link, createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import resumeAsset from "@/assets/Sejla_Ali_Resume.pdf.asset.json";
+import { StorefrontPreview } from "@/components/case-study/previews";
+import { caseStudies } from "@/content/case-studies";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -56,27 +58,20 @@ const jobs = [
   },
 ];
 
-const projects = [
-  {
-    title: "ShredAI",
-    type: "AI product · UI engineering",
-    description: "A real-time streaming chat UI for an AI assistant used by 100+ customers.",
-    href: "https://openasset.com/platform/shred",
-    theme: "bg-blush",
-  },
+const independentProjects = [
   {
     title: "Heartshare Designs",
     type: "Shopify · E-commerce",
     description: "From in-person sales and hand-tracked orders to a full online store for a student-run vocational program.",
     href: "https://heartsharedesigns.com",
-    theme: "bg-secondary",
+    tone: "blush" as const,
   },
   {
     title: "Ash & Co.",
     type: "E-commerce · Web engineering",
     description: "A first website and online store for a business that was taking every order by hand.",
     href: "https://shopashandco.org/",
-    theme: "bg-accent",
+    tone: "secondary" as const,
   },
 ];
 
@@ -188,73 +183,6 @@ function HeroArtwork() {
   );
 }
 
-function ProjectArtwork({ title }: { title: string }) {
-  if (title === "ShredAI") {
-    return (
-      <div className="project-art relative mx-auto w-full max-w-md py-6" aria-hidden="true">
-        <div className="rotate-[-2deg] rounded-2xl border border-foreground/10 bg-card p-4 shadow-elegant">
-          <div className="flex items-center gap-2 border-b border-border pb-3">
-            <span className="h-2 w-2 rounded-full bg-primary" />
-            <span className="h-2 w-2 rounded-full bg-secondary" />
-            <span className="ml-auto text-[10px] text-muted-foreground">Streaming conversation</span>
-          </div>
-          <div className="mt-4 grid grid-cols-[3.25rem_1fr] gap-3">
-            <div className="rounded-xl bg-foreground p-2">
-              <div className="h-2 w-6 rounded-full bg-background/70" />
-              <div className="mt-4 h-1.5 w-full rounded-full bg-background/25" />
-              <div className="mt-2 h-1.5 w-full rounded-full bg-background/25" />
-              <div className="mt-2 h-1.5 w-2/3 rounded-full bg-background/25" />
-            </div>
-            <div>
-              <div className="rounded-xl rounded-tl-sm bg-muted p-3">
-                <div className="h-2 w-4/5 rounded-full bg-border" />
-                <div className="mt-2 h-2 w-full rounded-full bg-border" />
-                <div className="mt-2 h-2 w-3/5 rounded-full bg-border" />
-              </div>
-              <div className="ml-auto mt-3 w-3/4 rounded-xl rounded-br-sm bg-primary p-3">
-                <div className="h-2 w-full rounded-full bg-primary-foreground/50" />
-                <div className="mt-2 h-2 w-2/3 rounded-full bg-primary-foreground/50" />
-              </div>
-              <div className="mt-4 flex items-center rounded-full border border-border px-3 py-2">
-                <span className="h-1.5 w-2/3 rounded-full bg-border" />
-                <span className="ml-auto grid h-5 w-5 place-items-center rounded-full bg-foreground text-[9px] text-background">↑</span>
-              </div>
-            </div>
-          </div>
-        </div>
-        <span className="absolute -right-2 top-0 rotate-6 rounded-full bg-foreground px-3 py-2 text-[10px] text-background shadow-elegant">Built for real work</span>
-      </div>
-    );
-  }
-
-  const isHeartshare = title === "Heartshare Designs";
-  return (
-    <div className="project-art relative mx-auto w-full max-w-sm py-5" aria-hidden="true">
-      <div className="rotate-2 rounded-2xl border border-foreground/10 bg-card p-4 shadow-elegant">
-        <div className="flex items-center justify-between border-b border-border pb-3 text-[10px] font-medium">
-          <span>{title}</span>
-          <span className="rounded-full border border-border px-2.5 py-1">Shop online</span>
-        </div>
-        <div className={`mt-4 rounded-xl p-4 ${isHeartshare ? "bg-blush" : "bg-secondary"}`}>
-          <p className="font-serif text-2xl italic">Made with care.</p>
-          <div className="mt-1 h-1.5 w-2/5 rounded-full bg-foreground/20" />
-        </div>
-        <div className="mt-3 grid grid-cols-3 gap-2">
-          {["bg-secondary", "bg-accent", "bg-blush"].map((color, index) => (
-            <div key={color}>
-              <div className={`grid aspect-square place-items-center rounded-lg ${color}`}>
-                <div className={`h-8 w-8 ${index === 1 ? "rounded-full" : "rotate-45 rounded-sm"} border border-foreground/20 bg-card/60`} />
-              </div>
-              <div className="mx-auto mt-2 h-1.5 w-2/3 rounded-full bg-border" />
-            </div>
-          ))}
-        </div>
-      </div>
-      <div className="absolute -bottom-1 -left-2 -rotate-6 rounded-xl border border-border bg-card px-4 py-3 text-[10px] shadow-elegant">Manual orders → online sales</div>
-    </div>
-  );
-}
-
 function Index() {
   const [openJob, setOpenJob] = useState<number | null>(0);
   const [copied, setCopied] = useState(false);
@@ -308,41 +236,84 @@ function Index() {
       <section id="work" className="scroll-reveal scroll-mt-8 py-16 md:py-24" aria-labelledby="work-heading">
         <div className="mb-10 flex flex-col justify-between gap-5 md:flex-row md:items-end">
           <div>
-            <p className="mb-4 text-xs font-medium uppercase tracking-[0.16em] text-muted-foreground">Selected work</p>
+            <p className="mb-4 text-xs font-medium uppercase tracking-[0.16em] text-muted-foreground">Selected Work &amp; Case Studies</p>
             <h2 id="work-heading" className="max-w-2xl font-display text-4xl font-semibold leading-[1.08] tracking-[-0.045em] md:text-5xl">
               A few things I've helped <em className="font-serif font-normal italic text-primary">shape.</em>
             </h2>
           </div>
-          <p className="max-w-xs text-sm leading-relaxed text-muted-foreground">Products, storefronts, and the interfaces that make them useful.</p>
+          <p className="max-w-xs text-sm leading-relaxed text-muted-foreground">Three product stories, each with an original prototype in place of screenshots I can't share.</p>
         </div>
 
         <div className="grid gap-6 lg:grid-cols-2">
-          {projects.map((project, index) => (
-            <a
-              key={project.title}
-              href={project.href}
-              target="_blank"
-              rel="noreferrer"
-              className={`project-card group overflow-hidden rounded-[2rem] border border-foreground/5 ${project.theme} ${index === 0 ? "lg:col-span-2 lg:grid lg:grid-cols-[0.9fr_1.1fr] lg:items-center" : ""}`}
-            >
-              <div className={`flex min-h-72 items-center justify-center overflow-hidden px-7 sm:px-12 ${index === 0 ? "lg:order-2 lg:min-h-[26rem]" : "sm:min-h-80"}`}>
-                <ProjectArtwork title={project.title} />
-              </div>
-              <div className="p-7 sm:p-9 lg:p-10">
-                <div className="flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.12em] text-muted-foreground">
-                  <span className="text-primary">0{index + 1}</span>
-                  <span>{project.type}</span>
+          {caseStudies.map((study, index) => {
+            const featured = index === 0;
+            return (
+              <Link
+                key={study.slug}
+                to={study.path}
+                className={`project-card group overflow-hidden rounded-[2rem] border border-foreground/5 ${study.theme} ${featured ? "lg:col-span-2 lg:grid lg:grid-cols-[0.9fr_1.1fr] lg:items-center" : "flex flex-col"}`}
+              >
+                <div className={`flex min-h-72 items-center justify-center overflow-hidden px-7 sm:px-12 ${featured ? "lg:order-2 lg:min-h-[28rem]" : "sm:min-h-80"}`}>
+                  <study.Preview />
                 </div>
-                <div className="mt-5 flex items-start justify-between gap-5">
-                  <h3 className="font-display text-3xl font-semibold tracking-[-0.04em] md:text-4xl">{project.title}</h3>
-                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-foreground/15 text-lg transition-all duration-300 group-hover:rotate-45 group-hover:bg-foreground group-hover:text-background" aria-hidden>↗</span>
+                <div className={`p-7 sm:p-9 ${featured ? "lg:p-12" : "lg:p-10"}`}>
+                  <div className="flex flex-wrap items-center gap-3 text-[11px] font-medium uppercase tracking-[0.12em] text-muted-foreground">
+                    <span className="text-primary">{study.number}</span>
+                    <span>{study.type}</span>
+                    {featured && <span className="rounded-full bg-foreground px-2.5 py-1 text-[10px] tracking-[0.1em] text-background">Featured</span>}
+                  </div>
+                  <div className="mt-5 flex items-start justify-between gap-5">
+                    <h3 className={`font-display font-semibold tracking-[-0.04em] ${featured ? "text-4xl md:text-5xl" : "text-3xl md:text-4xl"}`}>{study.name}</h3>
+                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-foreground/15 text-lg transition-all duration-300 group-hover:bg-foreground group-hover:text-background" aria-hidden>→</span>
+                  </div>
+                  <p className="mt-2 font-serif text-xl italic">
+                    {study.headline.before}
+                    {study.headline.emphasis}
+                    {study.headline.after}
+                  </p>
+                  <p className="mt-4 max-w-md text-sm leading-relaxed text-muted-foreground md:text-base">{study.cardSummary}</p>
+                  <span className="mt-7 inline-flex items-center gap-2 rounded-full bg-foreground px-5 py-3 text-sm font-medium text-background transition-transform group-hover:-translate-y-0.5">
+                    Explore case study <span aria-hidden className="transition-transform group-hover:translate-x-1">→</span>
+                  </span>
                 </div>
-                <p className="mt-4 max-w-md text-sm leading-relaxed text-muted-foreground md:text-base">{project.description}</p>
-                <span className="link-underline mt-7 inline-block text-sm font-medium">Visit the project</span>
-              </div>
-            </a>
-          ))}
+              </Link>
+            );
+          })}
         </div>
+
+        <section className="mt-16 md:mt-20" aria-labelledby="independent-heading">
+          <div className="mb-6 flex flex-col justify-between gap-3 md:flex-row md:items-end">
+            <div>
+              <p className="text-xs font-medium uppercase tracking-[0.16em] text-muted-foreground">Independent projects</p>
+              <h3 id="independent-heading" className="mt-3 font-display text-2xl font-semibold tracking-[-0.035em] md:text-3xl">
+                Freelance &amp; <em className="font-serif font-normal italic text-primary">e-commerce.</em>
+              </h3>
+            </div>
+            <p className="max-w-xs text-sm leading-relaxed text-muted-foreground">Storefronts for small businesses and nonprofits, from manual orders to online sales.</p>
+          </div>
+          <div className="grid gap-5 md:grid-cols-2">
+            {independentProjects.map((project) => (
+              <a
+                key={project.title}
+                href={project.href}
+                target="_blank"
+                rel="noreferrer"
+                className="project-card group grid grid-cols-[minmax(0,1fr)_7.5rem] items-center gap-4 overflow-hidden rounded-[1.75rem] border border-border bg-card/70 p-6 sm:grid-cols-[minmax(0,1fr)_10rem] sm:p-7"
+              >
+                <div>
+                  <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-muted-foreground">{project.type}</p>
+                  <h4 className="mt-3 font-display text-xl font-semibold tracking-[-0.03em] md:text-2xl">{project.title}</h4>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{project.description}</p>
+                  <span className="link-underline mt-4 inline-block text-sm font-medium">
+                    Visit the site <span aria-hidden>↗</span>
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </span>
+                </div>
+                <StorefrontPreview title={project.title} tone={project.tone} />
+              </a>
+            ))}
+          </div>
+        </section>
       </section>
 
       <section className="scroll-reveal my-16 rounded-[2rem] bg-foreground px-6 py-12 text-background sm:px-10 md:my-24 md:px-14 md:py-16" aria-labelledby="approach-heading">
