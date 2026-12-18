@@ -1,24 +1,22 @@
 # The Curious Creative
 
-I'd like to work on creating a portfolio for myself that includes my resume, interests and i want it to be unique and fun
+Sejla Ali's portfolio: case studies, resume, experience and interests.
 
-This project was built with [Lovable](https://lovable.dev).
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/00cb2391-6bb6-44db-931b-4df2afba95b0).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+Built with TanStack Start, React, TypeScript and Tailwind CSS.
 
 ## Development
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
 npm i
 npm run dev
 ```
+
+The site runs at http://localhost:8080.
+
+## Deploying
+
+The site is hosted on Vercel. Import the repository in Vercel and deploy; the build
+detects Vercel and produces its output automatically. To build for another host, set
+`NITRO_PRESET` (for example `node-server`).
