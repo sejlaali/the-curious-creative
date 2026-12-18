@@ -1,6 +1,5 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import resumeAsset from "@/assets/Sejla_Ali_Resume.pdf.asset.json";
 import { StorefrontPreview } from "@/components/case-study/previews";
 import { caseStudies } from "@/content/case-studies";
 
@@ -440,7 +439,7 @@ function Index() {
               <span className={`absolute inset-0 flex items-center justify-center transition-transform duration-300 ${copied ? "" : "translate-y-8"}`}>Copied ✓</span>
             </button>
             <a href="mailto:sejlaali@gmail.com" className="rounded-full border border-background/30 px-6 py-3.5 text-sm transition-colors hover:border-primary-soft hover:text-primary-soft">Send email</a>
-            <a href={resumeAsset.url} download="Sejla_Ali_Resume.pdf" className="rounded-full border border-background/30 px-6 py-3.5 text-sm transition-colors hover:border-primary-soft hover:text-primary-soft">Resume (PDF) ↓</a>
+            <a href="/Sejla_Ali_Resume.pdf" download="Sejla_Ali_Resume.pdf" className="rounded-full border border-background/30 px-6 py-3.5 text-sm transition-colors hover:border-primary-soft hover:text-primary-soft">Resume (PDF) ↓</a>
             <a href="https://linkedin.com/in/sejlaali" target="_blank" rel="noreferrer" className="rounded-full border border-background/30 px-6 py-3.5 text-sm transition-colors hover:border-primary-soft hover:text-primary-soft">LinkedIn ↗</a>
           </div>
         </div>
