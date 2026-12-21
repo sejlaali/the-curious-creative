@@ -93,23 +93,23 @@ function statusFor(hour: number) {
 const interests = [
   {
     title: "Traveling",
-    text: "New cities, local food markets, and taking the long way around.",
+    text: "South Korea and Iceland are my latest favorites. I love experiencing new norms, and seeing more of the world fuels my soul.",
     places: ["Thailand", "South Korea", "Croatia", "Guyana", "Czech Republic", "Portugal", "Iceland", "Costa Rica", "Kosovo", "London", "France", "Germany", "Spain", "Montenegro", "Bosnia", "Mexico"],
     image: "/interests/travel.jpg",
     alt: "Sejla standing in front of a waterfall in Iceland",
   },
   {
     title: "Fitness",
-    text: "Strength training and the discipline that follows me back to work.",
+    text: "A little of everything to stay healthy: strength training for sure, a run here and there, and Pilates or HIIT classes for the fun of it.",
     image: "/interests/fitness.jpg",
     alt: "A Pilates studio with reformers and arched, backlit mirrors",
   },
   {
     title: "Music",
-    text: "Always on. Sometimes the focus, sometimes the reset.",
+    text: "I need music for close to everything. It sets the vibe, it's what makes a movie scene hit, and sometimes it's an EDM show under the K Bridge.",
     image: "/interests/music.webp",
     position: "50% 100%",
-    alt: "A crowd at a night concert with green stage lights and haze",
+    alt: "Green stage lights and haze over the crowd at an EDM show under the K Bridge",
   },
 ];
 
