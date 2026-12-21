@@ -95,20 +95,21 @@ const interests = [
     title: "Traveling",
     text: "New cities, local food markets, and taking the long way around.",
     places: ["Thailand", "South Korea", "Croatia", "Guyana", "Czech Republic", "Portugal", "Iceland", "Costa Rica", "Kosovo", "London", "France", "Germany", "Spain", "Montenegro", "Bosnia", "Mexico"],
-    image: "https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=700&q=80",
-    alt: "A traveler looking at a map",
+    image: "/interests/travel.jpg",
+    alt: "Sejla standing in front of a waterfall in Iceland",
   },
   {
     title: "Fitness",
     text: "Strength training and the discipline that follows me back to work.",
-    image: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=700&q=80",
-    alt: "A bright, modern strength-training gym",
+    image: "/interests/fitness.jpg",
+    alt: "A Pilates studio with reformers and arched, backlit mirrors",
   },
   {
     title: "Music",
     text: "Always on. Sometimes the focus, sometimes the reset.",
-    image: "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=700&q=80",
-    alt: "A musician performing with a guitar",
+    image: "/interests/music.webp",
+    position: "50% 100%",
+    alt: "A crowd at a night concert with green stage lights and haze",
   },
 ];
 
@@ -397,6 +398,7 @@ function Index() {
                 <img
                   src={interest.image}
                   alt={interest.alt}
+                  style={interest.position ? { objectPosition: interest.position } : undefined}
                   width={700}
                   height={525}
                   loading="lazy"
