@@ -49,9 +49,199 @@ export type CaseStudy = {
 
 export const caseStudies: CaseStudy[] = [
   {
+    slug: "document-integrations",
+    path: "/work/document-integrations",
+    number: "01",
+    name: "Egnyte & SharePoint",
+    headline: { before: "Making document integrations ", emphasis: "easier", after: " to trust." },
+    type: "Integrations · Workflow design",
+    theme: "bg-muted",
+    cardSummary:
+      "Bringing documents from Egnyte and SharePoint into ShredAI, so everything lives in one place. A story about clear setup steps, honest status, and feedback people can act on.",
+    summary:
+      "Connecting two platforms sounds simple until you're the person doing it. These integrations bring customers' Egnyte and SharePoint documents into ShredAI, and the work was about making setup and document access easy to understand.",
+    meta: [
+      { label: "Role", value: "Software Engineer II, OpenAsset" },
+      { label: "Timeline", value: "2026" },
+      { label: "Team", value: "Product designer, PM, two engineers" },
+      { label: "Focus", value: "Integration setup, document workflows" },
+    ],
+    seo: {
+      title: "Egnyte & SharePoint integration case study · Sejla Ali",
+      description:
+        "How Sejla Ali approached integration setup and document-management workflows: clear steps, honest status, and useful feedback. Includes a conceptual prototype.",
+    },
+    Preview: () => <IntegrationPreview />,
+    overview: (
+      <>
+        Teams keep their documents in tools like Egnyte and SharePoint. These integrations pull
+        relevant documents from a customer's Egnyte or SharePoint site into ShredAI, so all of their
+        documents live in one place. That only saves time if setup is understandable and people can
+        tell what is actually connected.
+      </>
+    ),
+    challenge: {
+      intro:
+        "Integrations fail quietly. The difficulty is rarely one screen; it's the gaps between steps.",
+      points: [
+        "Setup touches accounts, permissions, and folders that live in another system.",
+        "Setup tends to happen once, so nobody builds up muscle memory for it.",
+        "When something goes wrong, generic errors leave people guessing (and opening support tickets).",
+        "After setup, people still need to know: is this connected, and what can I see?",
+      ],
+    },
+    role: {
+      owned: [
+        "Owned the engineering for the integrations end to end with one other engineer, from planning through release.",
+        "Focused on setup steps, connection feedback, and how connected documents show up in ShredAI.",
+      ],
+      collaborated:
+        "A small team: a product designer, a product manager, another software engineer, and me. Between us, we owned the whole piece of work.",
+    },
+    decisions: [
+      {
+        title: "Break setup into steps people can follow",
+        body: "One step per decision: connect an account, choose what to share, review, then sync. Each step says why it's needed.",
+      },
+      {
+        title: "Always show the connection's status",
+        body: "Connecting, connected, needs attention, disconnected. A status people can see is a support ticket that doesn't get filed.",
+      },
+      {
+        title: "Errors should say what to do next",
+        body: "“Something went wrong” isn't feedback. A useful error names the problem in plain language and offers the next action.",
+      },
+      {
+        title: "Reduce friction, keep control",
+        body: "Sensible defaults speed things up, but people should still be able to see what is being connected and change it.",
+      },
+    ],
+    solution: {
+      intro:
+        "A short loop of the setup flow: connecting a fictional document provider, choosing folders, syncing, and seeing what's connected. It shows the interaction pattern, not the real product or its implementation.",
+    },
+    technical: {
+      stack: ["React", "TypeScript", "GraphQL", "Third-party APIs"],
+      considerations: [
+        {
+          title: "Working with another system",
+          body: "Bringing relevant documents in from Egnyte and SharePoint, where the structure and access rules are defined somewhere else.",
+        },
+        {
+          title: "Status as a first-class state",
+          body: "Modelling connection state explicitly so every screen can show the same, honest answer.",
+        },
+        {
+          title: "Failure handling",
+          body: "Mapping errors from external systems to messages and actions people can understand.",
+        },
+      ],
+    },
+    reflection: {
+      learned:
+        "Integrations are a trust exercise. Clear feedback at each step does more for confidence than any amount of polish on a single screen.",
+      next: "Make connection health visible over time, so people notice a connection that needs attention before it affects their work.",
+    },
+  },
+  {
+    slug: "bulk-proposal-editing",
+    path: "/work/bulk-proposal-editing",
+    number: "02",
+    name: "Bulk proposal editing",
+    headline: { before: "Making proposal editing ", emphasis: "more efficient." },
+    type: "Workflow design · UI engineering",
+    theme: "bg-muted",
+    cardSummary:
+      "Editing many proposal items at once without losing track. A balance of speed, clarity, and control, with a review step before anything changes.",
+    summary:
+      "Proposals are built from lots of small pieces, and the same edit often needs to happen in many places. This work made repetitive editing manageable without taking control away from people.",
+    meta: [
+      { label: "Role", value: "Software Engineer II, OpenAsset" },
+      { label: "Timeline", value: "2026" },
+      { label: "Team", value: "Small team, with product design" },
+      { label: "Built with", value: "React, TypeScript, GraphQL, Claude Code" },
+    ],
+    seo: {
+      title: "Bulk proposal editing case study · Sejla Ali",
+      description:
+        "How Sejla Ali approached bulk editing for large sets of proposal content: select, edit, review, and confirm. Includes a conceptual prototype.",
+    },
+    Preview: () => <BulkEditPreview />,
+    overview: (
+      <>
+        Updating the same detail across dozens of proposal items, one at a time, is slow and easy to
+        get wrong. I planned and shipped bulk editing for multiple proposals, so people can make the
+        same change across many items at once.
+      </>
+    ),
+    challenge: {
+      intro:
+        "Bulk actions are powerful, and that's exactly the problem: a mistake is also made in bulk.",
+      points: [
+        "Large sets of content are hard to scan, so it's easy to miss what's selected.",
+        "Repetitive edits are tedious, but people still need to trust each change.",
+        "Not all content edits the same way. Free text across many items is hard to change accurately, and hard to show clearly.",
+        "Applying a change to many items needs clear progress and a clear result.",
+      ],
+    },
+    role: {
+      owned: [
+        "Planned and shipped bulk editing for multiple proposals.",
+        "Worked through which kinds of data could be edited in bulk, and how to show people what they were changing.",
+        "Used Claude Code subagents to turn the plan into tickets and work them in parallel.",
+      ],
+      collaborated:
+        "A small team, working closely with product design on how the workflow should feel.",
+    },
+    decisions: [
+      {
+        title: "Select, then act",
+        body: "Make selection obvious and persistent: a clear count, a way to select all, and a way to back out.",
+      },
+      {
+        title: "Review before applying",
+        body: "Show what will change before it changes. A short review step costs seconds and prevents the expensive mistakes.",
+      },
+      {
+        title: "Confirm the outcome",
+        body: "After applying, say what happened: how many items changed, and whether anything needs attention.",
+      },
+      {
+        title: "Scope to what can be edited well",
+        body: "We only allowed specific data types to be edited in bulk. With a high volume of content, multi-item text edits were hard to make accurately, and hard to show when every item has different inputs. A narrower scope kept bulk edits trustworthy.",
+      },
+    ],
+    solution: {
+      intro:
+        "A short loop of the bulk-editing workflow on fictional proposal content: select, edit together, review, apply. It demonstrates the interaction pattern, not the real product.",
+    },
+    technical: {
+      stack: ["React", "TypeScript", "GraphQL", "Claude Code subagents"],
+      considerations: [
+        {
+          title: "Selection state",
+          body: "Keeping selection reliable across a large list, including select-all and partial selection.",
+        },
+        {
+          title: "Rules per data type",
+          body: "Deciding which fields can be edited in bulk, and giving each one the right control.",
+        },
+        {
+          title: "Building with subagents",
+          body: "After planning the feature, I used Claude subagents to generate tickets and work them in parallel, an AI-assisted way to build something with many moving parts.",
+        },
+      ],
+    },
+    reflection: {
+      learned:
+        "Speed only feels good when people stay in control. Deciding what not to allow in bulk mattered as much as the bulk action itself.",
+      next: "Carefully expand which data types can be edited in bulk, guided by how people actually use it.",
+    },
+  },
+  {
     slug: "shredai",
     path: "/work/shredai",
-    number: "01",
+    number: "03",
     name: "ShredAI",
     headline: { before: "Building a ", emphasis: "real-time", after: " AI experience." },
     type: "AI product · UI engineering",
@@ -147,196 +337,6 @@ export const caseStudies: CaseStudy[] = [
       learned:
         "AI interfaces are mostly about trust and time. The model matters, but so does whether people can tell what is happening, recover when something goes wrong, and pick up where they left off.",
       next: "Give people more control after a response arrives, like refining one part of an answer instead of asking the whole question again.",
-    },
-  },
-  {
-    slug: "document-integrations",
-    path: "/work/document-integrations",
-    number: "02",
-    name: "Egnyte & SharePoint",
-    headline: { before: "Making document integrations ", emphasis: "easier", after: " to trust." },
-    type: "Integrations · Workflow design",
-    theme: "bg-muted",
-    cardSummary:
-      "Bringing documents from Egnyte and SharePoint into ShredAI, so everything lives in one place. A story about clear setup steps, honest status, and feedback people can act on.",
-    summary:
-      "Connecting two platforms sounds simple until you're the person doing it. These integrations bring customers' Egnyte and SharePoint documents into ShredAI, and the work was about making setup and document access easy to understand.",
-    meta: [
-      { label: "Role", value: "Software Engineer II, OpenAsset" },
-      { label: "Timeline", value: "2026" },
-      { label: "Team", value: "Product designer, PM, two engineers" },
-      { label: "Focus", value: "Integration setup, document workflows" },
-    ],
-    seo: {
-      title: "Egnyte & SharePoint integration case study · Sejla Ali",
-      description:
-        "How Sejla Ali approached integration setup and document-management workflows: clear steps, honest status, and useful feedback. Includes a conceptual prototype.",
-    },
-    Preview: () => <IntegrationPreview />,
-    overview: (
-      <>
-        Teams keep their documents in tools like Egnyte and SharePoint. These integrations pull
-        relevant documents from a customer's Egnyte or SharePoint site into ShredAI, so all of their
-        documents live in one place. That only saves time if setup is understandable and people can
-        tell what is actually connected.
-      </>
-    ),
-    challenge: {
-      intro:
-        "Integrations fail quietly. The difficulty is rarely one screen; it's the gaps between steps.",
-      points: [
-        "Setup touches accounts, permissions, and folders that live in another system.",
-        "Setup tends to happen once, so nobody builds up muscle memory for it.",
-        "When something goes wrong, generic errors leave people guessing (and opening support tickets).",
-        "After setup, people still need to know: is this connected, and what can I see?",
-      ],
-    },
-    role: {
-      owned: [
-        "Owned the engineering for the integrations end to end with one other engineer, from planning through release.",
-        "Focused on setup steps, connection feedback, and how connected documents show up in ShredAI.",
-      ],
-      collaborated:
-        "A small team: a product designer, a product manager, another software engineer, and me. Between us, we owned the whole piece of work.",
-    },
-    decisions: [
-      {
-        title: "Break setup into steps people can follow",
-        body: "One step per decision: connect an account, choose what to share, review, then sync. Each step says why it's needed.",
-      },
-      {
-        title: "Always show the connection's status",
-        body: "Connecting, connected, needs attention, disconnected. A status people can see is a support ticket that doesn't get filed.",
-      },
-      {
-        title: "Errors should say what to do next",
-        body: "“Something went wrong” isn't feedback. A useful error names the problem in plain language and offers the next action.",
-      },
-      {
-        title: "Reduce friction, keep control",
-        body: "Sensible defaults speed things up, but people should still be able to see what is being connected and change it.",
-      },
-    ],
-    solution: {
-      intro:
-        "A short loop of the setup flow: connecting a fictional document provider, choosing folders, syncing, and seeing what's connected. It shows the interaction pattern, not the real product or its implementation.",
-    },
-    technical: {
-      stack: ["React", "TypeScript", "GraphQL", "Third-party APIs"],
-      considerations: [
-        {
-          title: "Working with another system",
-          body: "Bringing relevant documents in from Egnyte and SharePoint, where the structure and access rules are defined somewhere else.",
-        },
-        {
-          title: "Status as a first-class state",
-          body: "Modelling connection state explicitly so every screen can show the same, honest answer.",
-        },
-        {
-          title: "Failure handling",
-          body: "Mapping errors from external systems to messages and actions people can understand.",
-        },
-      ],
-    },
-    reflection: {
-      learned:
-        "Integrations are a trust exercise. Clear feedback at each step does more for confidence than any amount of polish on a single screen.",
-      next: "Make connection health visible over time, so people notice a connection that needs attention before it affects their work.",
-    },
-  },
-  {
-    slug: "bulk-proposal-editing",
-    path: "/work/bulk-proposal-editing",
-    number: "03",
-    name: "Bulk proposal editing",
-    headline: { before: "Making proposal editing ", emphasis: "more efficient." },
-    type: "Workflow design · UI engineering",
-    theme: "bg-muted",
-    cardSummary:
-      "Editing many proposal items at once without losing track. A balance of speed, clarity, and control, with a review step before anything changes.",
-    summary:
-      "Proposals are built from lots of small pieces, and the same edit often needs to happen in many places. This work made repetitive editing manageable without taking control away from people.",
-    meta: [
-      { label: "Role", value: "Software Engineer II, OpenAsset" },
-      { label: "Timeline", value: "2026" },
-      { label: "Team", value: "Small team, with product design" },
-      { label: "Built with", value: "React, TypeScript, GraphQL, Claude Code" },
-    ],
-    seo: {
-      title: "Bulk proposal editing case study · Sejla Ali",
-      description:
-        "How Sejla Ali approached bulk editing for large sets of proposal content: select, edit, review, and confirm. Includes a conceptual prototype.",
-    },
-    Preview: () => <BulkEditPreview />,
-    overview: (
-      <>
-        Updating the same detail across dozens of proposal items, one at a time, is slow and easy to
-        get wrong. I planned and shipped bulk editing for multiple proposals, so people can make the
-        same change across many items at once.
-      </>
-    ),
-    challenge: {
-      intro:
-        "Bulk actions are powerful, and that's exactly the problem: a mistake is also made in bulk.",
-      points: [
-        "Large sets of content are hard to scan, so it's easy to miss what's selected.",
-        "Repetitive edits are tedious, but people still need to trust each change.",
-        "Not all content edits the same way. Free text across many items is hard to change accurately, and hard to show clearly.",
-        "Applying a change to many items needs clear progress and a clear result.",
-      ],
-    },
-    role: {
-      owned: [
-        "Planned and shipped bulk editing for multiple proposals.",
-        "Worked through which kinds of data could be edited in bulk, and how to show people what they were changing.",
-        "Used Claude Code subagents to turn the plan into tickets and work them in parallel.",
-      ],
-      collaborated:
-        "A small team, working closely with product design on how the workflow should feel.",
-    },
-    decisions: [
-      {
-        title: "Select, then act",
-        body: "Make selection obvious and persistent: a clear count, a way to select all, and a way to back out.",
-      },
-      {
-        title: "Review before applying",
-        body: "Show what will change before it changes. A short review step costs seconds and prevents the expensive mistakes.",
-      },
-      {
-        title: "Confirm the outcome",
-        body: "After applying, say what happened: how many items changed, and whether anything needs attention.",
-      },
-      {
-        title: "Scope to what can be edited well",
-        body: "We only allowed specific data types to be edited in bulk. With a high volume of content, multi-item text edits were hard to make accurately, and hard to show when every item has different inputs. A narrower scope kept bulk edits trustworthy.",
-      },
-    ],
-    solution: {
-      intro:
-        "A short loop of the bulk-editing workflow on fictional proposal content: select, edit together, review, apply. It demonstrates the interaction pattern, not the real product.",
-    },
-    technical: {
-      stack: ["React", "TypeScript", "GraphQL", "Claude Code subagents"],
-      considerations: [
-        {
-          title: "Selection state",
-          body: "Keeping selection reliable across a large list, including select-all and partial selection.",
-        },
-        {
-          title: "Rules per data type",
-          body: "Deciding which fields can be edited in bulk, and giving each one the right control.",
-        },
-        {
-          title: "Building with subagents",
-          body: "After planning the feature, I used Claude subagents to generate tickets and work them in parallel, an AI-assisted way to build something with many moving parts.",
-        },
-      ],
-    },
-    reflection: {
-      learned:
-        "Speed only feels good when people stay in control. Deciding what not to allow in bulk mattered as much as the bulk action itself.",
-      next: "Carefully expand which data types can be edited in bulk, guided by how people actually use it.",
     },
   },
 ];
