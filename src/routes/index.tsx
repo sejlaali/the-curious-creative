@@ -233,7 +233,7 @@ function Index() {
         <HeroArtwork />
       </header>
 
-      <section id="work" className="scroll-reveal scroll-mt-8 py-16 md:py-24" aria-labelledby="work-heading">
+      <section id="work" className="scroll-reveal scroll-mt-8 py-12 md:py-16" aria-labelledby="work-heading">
         <div className="mb-10 flex flex-col justify-between gap-5 md:flex-row md:items-end">
           <div>
             <p className="mb-4 text-xs font-medium uppercase tracking-[0.16em] text-muted-foreground">Selected Work &amp; Case Studies</p>
@@ -316,7 +316,7 @@ function Index() {
         </section>
       </section>
 
-      <section className="scroll-reveal my-16 rounded-[2rem] bg-foreground px-6 py-12 text-background sm:px-10 md:my-24 md:px-14 md:py-16" aria-labelledby="approach-heading">
+      <section className="scroll-reveal my-12 rounded-[2rem] bg-foreground px-6 py-12 text-background sm:px-10 md:my-16 md:px-14 md:py-16" aria-labelledby="approach-heading">
         <div className="grid gap-10 lg:grid-cols-[0.75fr_1.25fr] lg:gap-16">
           <div>
             <p className="text-xs font-medium uppercase tracking-[0.16em] text-background/55">How I think about UI</p>
@@ -334,7 +334,7 @@ function Index() {
         </div>
       </section>
 
-      <section id="experience" className="scroll-reveal scroll-mt-8 py-16 md:py-24" aria-labelledby="experience-heading">
+      <section id="experience" className="scroll-reveal scroll-mt-8 py-12 md:py-16" aria-labelledby="experience-heading">
         <div className="grid gap-10 lg:grid-cols-[0.35fr_0.65fr] lg:gap-16">
           <div>
             <p className="text-xs font-medium uppercase tracking-[0.16em] text-muted-foreground">Experience</p>
@@ -383,7 +383,7 @@ function Index() {
         </div>
       </section>
 
-      <section id="interests" className="scroll-reveal scroll-mt-8 py-16 md:py-24" aria-labelledby="interests-heading">
+      <section id="interests" className="scroll-reveal scroll-mt-8 py-12 md:py-16" aria-labelledby="interests-heading">
         <div className="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
             <p className="text-xs font-medium uppercase tracking-[0.16em] text-muted-foreground">Beyond the screen</p>
@@ -423,7 +423,7 @@ function Index() {
         </div>
       </section>
 
-      <section id="contact" className="scroll-reveal scroll-mt-8 pb-10 pt-24 md:pt-36">
+      <section id="contact" className="scroll-reveal scroll-mt-8 pb-10 pt-16 md:pt-24">
         <div className="relative overflow-hidden rounded-[2rem] bg-foreground px-6 py-16 text-background sm:px-10 md:px-14 md:py-20">
           <div className="absolute -right-16 -top-24 h-64 w-64 rounded-full border-[40px] border-primary/25" aria-hidden />
           <p className="text-xs font-medium uppercase tracking-[0.16em] text-background/55">Say hi</p>
