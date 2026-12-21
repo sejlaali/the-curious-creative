@@ -30,24 +30,17 @@ export function caseStudyHead(study: CaseStudy) {
 }
 
 function Section({ id, children }: { id: SectionId; children: ReactNode }) {
-  const index = sections.findIndex((section) => section.id === id);
-  const label = sections[index]?.label;
+  const label = sections.find((section) => section.id === id)?.label;
   return (
     <section
       id={id}
-      className="scroll-reveal scroll-mt-8 border-t border-foreground/15 py-12 md:py-16"
+      className="scroll-mt-6 border-t border-border py-10 md:py-14"
       aria-labelledby={`${id}-heading`}
     >
       <div className="grid gap-6 md:grid-cols-[10rem_minmax(0,1fr)] md:gap-10">
-        <div className="flex items-baseline gap-3 md:block">
-          <span className="text-xs tabular-nums text-primary">0{index + 1}</span>
-          <h2
-            id={`${id}-heading`}
-            className="font-display text-sm font-medium tracking-[-0.01em] md:mt-2"
-          >
-            {label}
-          </h2>
-        </div>
+        <h2 id={`${id}-heading`} className="font-semibold leading-snug">
+          {label}
+        </h2>
         <div className="min-w-0">{children}</div>
       </div>
     </section>
@@ -56,27 +49,20 @@ function Section({ id, children }: { id: SectionId; children: ReactNode }) {
 
 function Lead({ children }: { children: ReactNode }) {
   return (
-    <p className="max-w-2xl font-display text-xl leading-snug tracking-[-0.025em] md:text-2xl">
-      {children}
-    </p>
+    <p className="max-w-2xl text-xl leading-snug tracking-[-0.015em] md:text-2xl">{children}</p>
   );
 }
 
 function Body({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return (
-    <p className={`max-w-2xl text-base leading-relaxed text-muted-foreground ${className}`}>
-      {children}
-    </p>
-  );
+  return <p className={`max-w-2xl text-base leading-relaxed ${className}`}>{children}</p>;
 }
 
 function Bullets({ items }: { items: ReactNode[] }) {
   return (
-    <ul className="mt-6 max-w-2xl space-y-3 first:mt-0">
+    <ul className="mt-6 max-w-2xl list-disc space-y-3 pl-5 marker:text-muted-foreground first:mt-0">
       {items.map((item, index) => (
-        <li key={index} className="flex gap-4 text-base leading-relaxed text-muted-foreground">
-          <span aria-hidden className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
-          <span>{item}</span>
+        <li key={index} className="text-base leading-relaxed">
+          {item}
         </li>
       ))}
     </ul>
@@ -85,16 +71,11 @@ function Bullets({ items }: { items: ReactNode[] }) {
 
 export function PrototypeFrame({ name, children }: { name: string; children?: ReactNode }) {
   return (
-    <figure className="overflow-hidden rounded-[2rem] border border-foreground/10 bg-card shadow-elegant">
-      <figcaption className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-border px-5 py-3.5 text-xs">
-        <span className="flex gap-1.5" aria-hidden>
-          <span className="h-2.5 w-2.5 rounded-full bg-primary" />
-          <span className="h-2.5 w-2.5 rounded-full bg-foreground/15" />
-          <span className="h-2.5 w-2.5 rounded-full bg-foreground/15" />
-        </span>
-        <span className="font-medium">{name} · conceptual prototype</span>
-        <span className="ml-auto rounded-full bg-muted px-3 py-1 text-[11px] text-muted-foreground">
-          Recreated for this portfolio · fictional data
+    <figure className="overflow-hidden rounded-md border border-border bg-card">
+      <figcaption className="flex flex-wrap justify-between gap-x-4 gap-y-1 border-b border-border px-4 py-3 text-[13px]">
+        <span className="font-medium">{name}, conceptual prototype</span>
+        <span className="text-muted-foreground">
+          Recreated for this portfolio with fictional data
         </span>
       </figcaption>
       <div className="min-h-[22rem]">{children}</div>
@@ -105,13 +86,13 @@ export function PrototypeFrame({ name, children }: { name: string; children?: Re
 function PrototypePlaceholder({ study }: { study: CaseStudy }) {
   const { Preview } = study;
   return (
-    <div className={`grid min-h-[22rem] place-items-center px-6 py-10 ${study.theme}`}>
-      <div className="w-full">
+    <div>
+      <div className={`flex min-h-[22rem] justify-center px-6 pt-10 ${study.theme}`}>
         <Preview />
-        <p className="mx-auto mt-4 max-w-sm text-center text-sm text-muted-foreground">
-          The interactive prototype is on its way. This preview shows the idea.
-        </p>
       </div>
+      <p className="px-4 py-3 text-sm text-muted-foreground">
+        The interactive prototype is on its way. This preview shows the idea.
+      </p>
     </div>
   );
 }
@@ -128,77 +109,51 @@ export function CaseStudyPage({
   const { Preview: NextPreview } = next;
 
   return (
-    <main className="mx-auto max-w-[80rem] px-5 text-foreground sm:px-8 lg:px-12">
+    <main className="mx-auto max-w-[76rem] px-5 sm:px-8">
       <nav
-        className="flex items-center justify-between gap-4 py-6 text-sm"
+        className="flex items-baseline justify-between gap-4 py-6"
         aria-label="Case study navigation"
       >
-        <Link
-          to="/"
-          className="flex shrink-0 items-center gap-2 font-display text-base font-semibold tracking-[-0.03em]"
-        >
-          <span className="h-2.5 w-2.5 rounded-full bg-primary" aria-hidden />
-          sejla ali
+        <Link to="/" className="font-semibold">
+          Sejla Ali
         </Link>
-        <Link
-          to="/"
-          hash="work"
-          className="group flex items-center gap-2 rounded-full border border-border bg-card/75 px-4 py-2.5 text-xs font-medium shadow-sm backdrop-blur-md transition-colors hover:bg-muted"
-        >
-          <span aria-hidden className="transition-transform group-hover:-translate-x-0.5">
-            ←
-          </span>{" "}
+        <Link to="/" hash="work" className="text-[15px] hover:text-primary">
           All work
         </Link>
       </nav>
 
-      <header className="grid items-center gap-12 pb-16 pt-10 md:pt-16 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12 lg:pb-24">
-        <div>
-          <p className="hero-line flex flex-wrap items-center gap-3 text-[11px] font-medium uppercase tracking-[0.16em] text-muted-foreground sm:text-xs">
-            <span className="text-primary">Case study {study.number}</span>
-            <span aria-hidden>·</span>
-            <span>{study.type}</span>
-          </p>
-          <p className="hero-line mt-6 font-serif text-2xl italic md:text-3xl">{study.name}</p>
-          <h1 className="hero-line mt-3 max-w-2xl font-display text-[2.5rem] font-semibold leading-[1.04] tracking-[-0.05em] sm:text-5xl lg:text-6xl">
-            {study.headline.before}
-            <em className="font-serif font-normal italic tracking-[-0.02em] text-primary">
-              {study.headline.emphasis}
-            </em>
-            {study.headline.after}
-          </h1>
-          <p className="hero-line mt-7 max-w-xl text-base leading-relaxed text-muted-foreground md:text-lg">
-            {study.summary}
-          </p>
-        </div>
+      <header className="pb-12 pt-10 md:pt-16">
+        <p className="text-muted-foreground">
+          {study.name}. {study.type}
+        </p>
+        <h1 className="mt-4 max-w-5xl text-[2.5rem] font-semibold leading-[1.05] tracking-[-0.035em] sm:text-5xl lg:text-6xl">
+          {study.headline}
+        </h1>
+        <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+          {study.summary}
+        </p>
         <div
-          className={`hero-image flex min-h-80 items-center justify-center overflow-hidden rounded-[2rem] border border-foreground/5 px-8 ${study.theme}`}
+          className={`mt-12 flex min-h-80 justify-center overflow-hidden rounded-md px-6 pt-12 md:min-h-[22rem] ${study.theme}`}
         >
           <study.Preview />
         </div>
       </header>
 
-      <dl className="grid grid-cols-2 gap-x-6 gap-y-6 border-t border-foreground/15 py-8 md:grid-cols-4">
+      <dl className="grid grid-cols-2 gap-x-6 gap-y-6 pb-12 md:grid-cols-4">
         {study.meta.map((item) => (
           <div key={item.label}>
-            <dt className="text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
-              {item.label}
-            </dt>
-            <dd className="mt-2 text-sm leading-relaxed">{item.value}</dd>
+            <dt className="text-sm text-muted-foreground">{item.label}</dt>
+            <dd className="mt-1 text-[15px] leading-relaxed">{item.value}</dd>
           </div>
         ))}
       </dl>
 
       <div className="lg:grid lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-14">
         <aside className="hidden lg:block" aria-label="On this page">
-          <ol className="sticky top-8 space-y-1 border-t border-foreground/15 pt-12 text-xs">
-            {sections.map((section, index) => (
+          <ol className="sticky top-0 space-y-3 border-t border-border pt-14 text-sm">
+            {sections.map((section) => (
               <li key={section.id}>
-                <a
-                  href={`#${section.id}`}
-                  className="flex gap-3 rounded-full px-3 py-2 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-                >
-                  <span className="tabular-nums text-primary">0{index + 1}</span>
+                <a href={`#${section.id}`} className="text-muted-foreground hover:text-foreground">
                   {section.label}
                 </a>
               </li>
@@ -243,7 +198,7 @@ export function CaseStudyPage({
 
           <Section id="technical">
             <p className="max-w-2xl text-sm text-muted-foreground">
-              {study.technical.stack.join(" · ")}
+              {study.technical.stack.join(", ")}
             </p>
             <Bullets
               items={study.technical.considerations.map((item) => (
@@ -264,40 +219,33 @@ export function CaseStudyPage({
         </article>
       </div>
 
-      <section className="scroll-reveal pb-10 pt-16 md:pt-24" aria-labelledby="next-heading">
+      <section className="mt-10 border-t border-foreground pt-8" aria-labelledby="next-heading">
         <Link
           to={next.path}
-          className={`project-card group grid overflow-hidden rounded-[2rem] border border-foreground/5 md:grid-cols-[1fr_0.9fr] md:items-center ${next.theme}`}
+          className="group grid gap-6 md:grid-cols-[1fr_1.35fr] md:gap-10 lg:gap-14"
         >
-          <div className="p-7 sm:p-10">
-            <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-muted-foreground">
-              Next case study · {next.number}
-            </p>
+          <div>
+            <p className="text-[15px] text-muted-foreground">Next case study</p>
             <h2
               id="next-heading"
-              className="mt-4 font-display text-3xl font-semibold tracking-[-0.04em] md:text-4xl"
+              className="mt-1 text-2xl font-semibold tracking-[-0.02em] md:text-3xl"
             >
               {next.name}
             </h2>
-            <p className="mt-3 max-w-md text-sm leading-relaxed text-muted-foreground">
-              {next.cardSummary}
-            </p>
-            <span className="mt-6 inline-flex items-center gap-2 text-sm font-medium">
-              Explore case study{" "}
-              <span aria-hidden className="transition-transform group-hover:translate-x-1">
-                →
-              </span>
-            </span>
+            <p className="mt-4 max-w-md leading-relaxed">{next.cardSummary}</p>
+            <span className="text-link mt-6 inline-block font-medium">Read the case study</span>
           </div>
-          <div className="flex min-h-64 items-center justify-center px-8">
+          <div
+            className={`flex min-h-72 justify-center overflow-hidden rounded-md px-6 pt-10 ${next.theme}`}
+          >
             <NextPreview />
           </div>
         </Link>
 
-        <footer className="mt-14 flex flex-col justify-between gap-3 border-t border-border pt-6 text-xs text-muted-foreground sm:flex-row">
+        <footer className="mt-20 flex flex-col justify-between gap-2 py-8 text-sm text-muted-foreground sm:flex-row">
           <p>© {new Date().getFullYear()} Sejla Ali</p>
-          <Link to="/" className="link-underline self-start">
-            ← Back to home
+          <Link to="/" className="text-link self-start">
+            Back to home
           </Link>
         </footer>
       </section>

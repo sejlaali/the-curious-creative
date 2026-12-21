@@ -95,7 +95,7 @@ export function BulkEditDemo() {
             </p>
             <p className="text-[11px] text-muted-foreground">5 sections across 2 proposals</p>
           </div>
-          <span className="rounded-full border border-input bg-card px-3 py-1.5 text-xs">
+          <span className="rounded-md border border-input bg-card px-3 py-1.5 text-xs">
             All proposals ▾
           </span>
         </div>
@@ -107,7 +107,7 @@ export function BulkEditDemo() {
             <span className="text-xs text-background/60">Clear</span>
             <span
               ref={target("edit")}
-              className={`ml-auto rounded-full bg-background px-4 py-1.5 text-xs font-medium text-foreground transition-transform ${t > 2300 ? "-translate-y-0.5" : ""}`}
+              className={`ml-auto rounded-md bg-background px-4 py-1.5 text-xs font-medium text-foreground transition-transform ${t > 2300 ? "-translate-y-0.5" : ""}`}
             >
               Edit {selected.length} together
             </span>
@@ -127,15 +127,15 @@ export function BulkEditDemo() {
                     Draft
                   </span>
                   <span>→</span>
-                  <span className="rounded-full bg-muted px-2 py-0.5 font-medium">In review</span>
+                  <span className="rounded-md bg-muted px-2 py-0.5 font-medium">In review</span>
                 </li>
               ))}
             </ul>
             <div className="mt-3 flex justify-end gap-2">
-              <span className="rounded-full px-3 py-1.5 text-xs text-muted-foreground">Back</span>
+              <span className="rounded-md px-3 py-1.5 text-xs text-muted-foreground">Back</span>
               <span
                 ref={target("apply")}
-                className="flex items-center gap-2 rounded-full bg-primary px-4 py-1.5 text-xs font-medium text-primary-foreground"
+                className="flex items-center gap-2 rounded-md bg-primary px-4 py-1.5 text-xs font-medium text-primary-foreground"
               >
                 {applying ? (
                   <>
@@ -157,7 +157,7 @@ export function BulkEditDemo() {
             <span>
               <span className="font-medium">3 sections updated</span> · Status set to In review
             </span>
-            <span className="ml-auto rounded-full border border-foreground/20 px-3 py-1 font-medium">
+            <span className="ml-auto rounded-md border border-foreground/20 px-3 py-1 font-medium">
               Undo
             </span>
           </div>
@@ -187,7 +187,7 @@ export function BulkEditDemo() {
                   </span>
                 </span>
                 <span
-                  className={`whitespace-nowrap rounded-full px-2.5 py-1 text-[11px] font-medium ${statusTone[status]}`}
+                  className={`whitespace-nowrap rounded-md px-2.5 py-1 text-[11px] font-medium ${statusTone[status]}`}
                 >
                   {status}
                 </span>

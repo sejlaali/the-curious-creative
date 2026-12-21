@@ -77,9 +77,9 @@ export function IntegrationDemo() {
         <aside className="hidden border-r border-border bg-card/60 p-4 sm:block">
           <p className="font-display text-sm font-semibold tracking-[-0.02em]">Cinder workspace</p>
           <p className="mt-0.5 text-[11px] text-muted-foreground">Settings · Integrations</p>
-          <div className="mt-4 flex items-center gap-2.5 rounded-2xl border border-border bg-card p-3">
+          <div className="mt-4 flex items-center gap-2.5 rounded-md border border-border bg-card p-3">
             <span
-              className={`grid h-9 w-9 place-items-center rounded-xl font-display text-xs font-semibold ${t >= T.connect ? "bg-foreground text-background" : "bg-muted text-muted-foreground"}`}
+              className={`grid h-9 w-9 place-items-center rounded-md font-display text-xs font-semibold ${t >= T.connect ? "bg-foreground text-background" : "bg-muted text-muted-foreground"}`}
             >
               {t >= T.connect ? "Fb" : "?"}
             </span>
@@ -104,7 +104,7 @@ export function IntegrationDemo() {
               return (
                 <li
                   key={label}
-                  className={`flex items-center gap-2.5 rounded-xl px-2.5 py-2 text-xs ${state === "current" ? "bg-muted font-medium" : "text-muted-foreground"}`}
+                  className={`flex items-center gap-2.5 rounded-md px-2.5 py-2 text-xs ${state === "current" ? "bg-muted font-medium" : "text-muted-foreground"}`}
                 >
                   <span
                     className={`grid h-5 w-5 place-items-center rounded-full text-[10px] ${state === "done" ? "bg-foreground text-background" : state === "current" ? "border border-primary text-primary" : "border border-input"}`}
@@ -144,10 +144,10 @@ export function IntegrationDemo() {
                 ].map((p, i) => (
                   <div
                     key={p.name}
-                    className={`flex items-center gap-3 rounded-2xl border bg-card p-3.5 ${i === 0 && t > 900 ? "border-primary/50" : "border-border"}`}
+                    className={`flex items-center gap-3 rounded-md border bg-card p-3.5 ${i === 0 && t > 900 ? "border-primary/50" : "border-border"}`}
                   >
                     <span
-                      className={`grid h-10 w-10 place-items-center rounded-xl font-display text-sm font-semibold ${p.tone}`}
+                      className={`grid h-10 w-10 place-items-center rounded-md font-display text-sm font-semibold ${p.tone}`}
                     >
                       {p.mark}
                     </span>
@@ -157,7 +157,7 @@ export function IntegrationDemo() {
                     </span>
                     <span
                       ref={i === 0 ? target("connect") : undefined}
-                      className={`flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-medium ${i === 0 ? "bg-foreground text-background" : "border border-border"}`}
+                      className={`flex items-center gap-2 rounded-md px-3.5 py-1.5 text-xs font-medium ${i === 0 ? "bg-foreground text-background" : "border border-border"}`}
                     >
                       {i === 0 && connecting ? (
                         <>
@@ -185,7 +185,7 @@ export function IntegrationDemo() {
                 {FOLDERS.map((f) => (
                   <li
                     key={f.name}
-                    className="flex items-center gap-3 rounded-2xl border border-foreground/20 bg-card px-4 py-2.5 text-sm"
+                    className="flex items-center gap-3 rounded-md border border-foreground/20 bg-card px-4 py-2.5 text-sm"
                   >
                     <span className="grid h-4 w-4 place-items-center rounded-[4px] bg-primary text-[10px] text-primary-foreground">
                       ✓
@@ -194,7 +194,7 @@ export function IntegrationDemo() {
                     <span className="text-xs text-muted-foreground">{f.files} files</span>
                   </li>
                 ))}
-                <li className="flex items-center gap-3 rounded-2xl border border-dashed border-border px-4 py-2.5 text-sm text-muted-foreground">
+                <li className="flex items-center gap-3 rounded-md border border-dashed border-border px-4 py-2.5 text-sm text-muted-foreground">
                   <span className="h-4 w-4 rounded-[4px] border border-input" />
                   <span className="flex-1">Finance (no access)</span>
                 </li>
@@ -202,7 +202,7 @@ export function IntegrationDemo() {
               <div className="mt-auto flex justify-end pt-4">
                 <span
                   ref={target("sync")}
-                  className="rounded-full bg-foreground px-5 py-2 text-sm font-medium text-background"
+                  className="rounded-md bg-foreground px-5 py-2 text-sm font-medium text-background"
                 >
                   Start sync
                 </span>
@@ -235,11 +235,11 @@ export function IntegrationDemo() {
                     7 files from 3 folders · synced just now
                   </p>
                 </div>
-                <span className="hidden shrink-0 rounded-full border border-border bg-card px-3 py-1.5 text-xs sm:inline">
+                <span className="hidden shrink-0 rounded-md border border-border bg-card px-3 py-1.5 text-xs sm:inline">
                   ↻ Sync now
                 </span>
               </div>
-              <ul className="mt-4 divide-y divide-border overflow-hidden rounded-2xl border border-border bg-card">
+              <ul className="mt-4 divide-y divide-border overflow-hidden rounded-md border border-border bg-card">
                 {FILES.map((file, i) => (
                   <li
                     key={file.name}

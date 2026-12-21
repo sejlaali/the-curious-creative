@@ -143,7 +143,7 @@ export function DemoStage({
           <button
             type="button"
             onClick={() => setPaused(!paused)}
-            className="rounded-full px-2.5 py-1 font-medium hover:bg-muted hover:text-foreground"
+            className="rounded-md px-2.5 py-1 font-medium hover:bg-muted hover:text-foreground"
           >
             {paused ? "▶ Play" : "❚❚ Pause"}
             <span className="sr-only"> demo animation</span>

@@ -79,17 +79,15 @@ export function ChatDemo() {
           <p className="px-1 pb-3 font-display text-sm font-semibold tracking-[-0.02em]">
             Pursuit assistant
           </p>
-          <span className="rounded-full bg-foreground px-4 py-2 text-center text-xs font-medium text-background">
+          <span className="rounded-md bg-foreground px-4 py-2 text-center text-xs font-medium text-background">
             + New conversation
           </span>
-          <p className="mt-5 px-2 text-[10px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
-            Recent
-          </p>
+          <p className="mt-5 px-2 text-[11px] font-medium text-muted-foreground">Recent</p>
           <ul className="mt-2 space-y-1">
             {chats.map((chat) => (
               <li
                 key={chat.title}
-                className={`flex items-center gap-2 rounded-xl px-3 py-2 text-xs ${chat.active ? "bg-muted font-medium" : "text-muted-foreground"}`}
+                className={`flex items-center gap-2 rounded-md px-3 py-2 text-xs ${chat.active ? "bg-muted font-medium" : "text-muted-foreground"}`}
               >
                 <span className="min-w-0 flex-1 truncate">{chat.title}</span>
                 {"busy" in chat && chat.busy && (
@@ -107,7 +105,7 @@ export function ChatDemo() {
             </p>
             <span
               ref={target("new")}
-              className="rounded-full border border-border bg-card px-3 py-1 text-[11px]"
+              className="rounded-md border border-border bg-card px-3 py-1 text-[11px]"
             >
               + New
             </span>
@@ -116,10 +114,7 @@ export function ChatDemo() {
           <div className="flex min-h-0 flex-1 flex-col justify-end gap-4 overflow-hidden px-4 py-4 sm:px-5">
             {fresh ? (
               <div className="flex h-full flex-col items-center justify-center text-center">
-                <span className="grid h-10 w-10 place-items-center rounded-2xl bg-muted font-serif text-lg italic text-primary">
-                  ✦
-                </span>
-                <p className="mt-3 font-display text-base font-medium tracking-[-0.02em]">
+                <p className="font-display text-base font-medium tracking-[-0.02em]">
                   What are we writing today?
                 </p>
                 <div className="mt-4 flex max-w-sm flex-wrap justify-center gap-2">
@@ -127,7 +122,7 @@ export function ChatDemo() {
                     <span
                       key={s}
                       ref={i === 0 ? target("chip") : undefined}
-                      className={`rounded-2xl border bg-card px-3.5 py-2 text-xs ${i === 0 && t > 600 && t < T.send1 ? "border-primary/60 bg-card" : "border-border"}`}
+                      className={`rounded-md border bg-card px-3.5 py-2 text-xs ${i === 0 && t > 600 && t < T.send1 ? "border-primary/60 bg-card" : "border-border"}`}
                     >
                       {s}
                     </span>
@@ -166,12 +161,12 @@ export function ChatDemo() {
           </div>
 
           <div className="border-t border-border p-3">
-            <div className="flex items-center gap-2 rounded-full border border-input bg-card px-4 py-2 text-sm text-muted-foreground">
+            <div className="flex items-center gap-2 rounded-md border border-input bg-card px-4 py-2 text-sm text-muted-foreground">
               <span className="flex-1">
                 {streaming ? "Waiting for the reply…" : "Ask about the pursuit…"}
               </span>
               {streaming ? (
-                <span className="rounded-full border border-border px-2.5 py-0.5 text-[11px] text-foreground">
+                <span className="rounded-md border border-border px-2.5 py-0.5 text-[11px] text-foreground">
                   ■ Stop
                 </span>
               ) : (
@@ -189,7 +184,7 @@ export function ChatDemo() {
 
 function UserBubble({ children }: { children: string }) {
   return (
-    <div className="ml-auto max-w-[85%] shrink-0 rounded-2xl rounded-br-md bg-primary px-4 py-2.5 text-sm text-primary-foreground">
+    <div className="ml-auto max-w-[85%] shrink-0 rounded-lg bg-primary px-4 py-2.5 text-sm text-primary-foreground">
       {children}
     </div>
   );
@@ -206,7 +201,7 @@ function Reply({
 }) {
   if (thinking) {
     return (
-      <div className="flex w-fit shrink-0 items-center gap-2 rounded-2xl rounded-tl-md bg-muted px-4 py-3 text-xs text-muted-foreground">
+      <div className="flex w-fit shrink-0 items-center gap-2 rounded-lg bg-muted px-4 py-3 text-xs text-muted-foreground">
         <span className="flex gap-1">
           <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-primary" />
           <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-primary [animation-delay:200ms]" />
@@ -217,7 +212,7 @@ function Reply({
     );
   }
   return (
-    <div className="max-w-[92%] shrink-0 whitespace-pre-line rounded-2xl rounded-tl-md bg-muted px-4 py-3 text-sm leading-relaxed">
+    <div className="max-w-[92%] shrink-0 whitespace-pre-line rounded-lg bg-muted px-4 py-3 text-sm leading-relaxed">
       {text}
       {streaming && (
         <span className="stream-caret ml-0.5 inline-block h-4 w-[3px] translate-y-0.5 rounded-full bg-primary" />
@@ -238,7 +233,7 @@ function Action({
   return (
     <span
       ref={ref}
-      className={`rounded-full border px-2.5 py-1 text-[11px] ${hot ? "border-primary/60 bg-card text-foreground" : "border-border text-muted-foreground"}`}
+      className={`rounded-md border px-2.5 py-1 text-[11px] ${hot ? "border-primary/60 bg-card text-foreground" : "border-border text-muted-foreground"}`}
     >
       {children}
     </span>

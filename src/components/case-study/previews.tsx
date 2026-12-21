@@ -1,142 +1,120 @@
+import type { ReactNode } from "react";
+
 /**
- * Original, decorative previews of each case-study prototype. They use fictional
- * names and abstract UI so nothing resembles an employer's product screens.
+ * Original, decorative previews of each case-study prototype. They use the same
+ * fictional content as the demos so nothing resembles an employer's product screens.
+ * Each window sits flush with the bottom of its coloured field, cropped like a screenshot.
  */
 
-export function ShredAIPreview({ size = "md" }: { size?: "md" | "lg" }) {
+function PreviewWindow({
+  title,
+  aside,
+  children,
+}: {
+  title: string;
+  aside: string;
+  children: ReactNode;
+}) {
   return (
-    <div className={`project-art relative mx-auto w-full py-6 ${size === "lg" ? "max-w-lg" : "max-w-md"}`} aria-hidden="true">
-      <div className="rotate-[-2deg] rounded-2xl border border-foreground/10 bg-card p-4 shadow-elegant">
-        <div className="flex items-center gap-2 border-b border-border pb-3">
-          <span className="h-2 w-2 rounded-full bg-primary" />
-          <span className="h-2 w-2 rounded-full bg-foreground/15" />
-          <span className="ml-auto text-[10px] text-muted-foreground">Streaming conversation</span>
-        </div>
-        <div className="mt-4 grid grid-cols-[3.5rem_1fr] gap-3">
-          <div className="space-y-1.5 rounded-xl bg-foreground p-2">
-            <div className="h-2 w-6 rounded-full bg-background/70" />
-            <div className="!mt-3 rounded-md bg-background/20 p-1">
-              <div className="h-1.5 w-full rounded-full bg-background/60" />
-            </div>
-            <div className="h-1.5 w-full rounded-full bg-background/25" />
-            <div className="h-1.5 w-2/3 rounded-full bg-background/25" />
-          </div>
-          <div>
-            <div className="ml-auto w-3/4 rounded-xl rounded-br-sm bg-primary p-3">
-              <div className="h-2 w-full rounded-full bg-primary-foreground/50" />
-              <div className="mt-2 h-2 w-2/3 rounded-full bg-primary-foreground/50" />
-            </div>
-            <div className="mt-3 rounded-xl rounded-tl-sm bg-muted p-3">
-              <div className="h-2 w-4/5 rounded-full bg-border" />
-              <div className="mt-2 h-2 w-full rounded-full bg-border" />
-              <div className="mt-2 flex items-center gap-1.5">
-                <div className="h-2 w-2/5 rounded-full bg-border" />
-                <span className="stream-caret h-3 w-[3px] rounded-full bg-primary" />
-              </div>
-            </div>
-            <div className="mt-3 flex flex-wrap gap-1.5">
-              <span className="rounded-full border border-border px-2 py-1 text-[9px] text-muted-foreground">Tighten tone</span>
-              <span className="rounded-full border border-border px-2 py-1 text-[9px] text-muted-foreground">Add a summary</span>
-            </div>
-            <div className="mt-3 flex items-center rounded-full border border-border px-3 py-2">
-              <span className="h-1.5 w-2/3 rounded-full bg-border" />
-              <span className="ml-auto grid h-5 w-5 place-items-center rounded-full bg-foreground text-[9px] text-background">↑</span>
-            </div>
-          </div>
-        </div>
+    <div
+      className="w-full max-w-lg self-end overflow-hidden rounded-t-lg bg-card text-left text-[13px] text-foreground"
+      aria-hidden="true"
+    >
+      <div className="flex items-center justify-between border-b border-border px-4 py-3">
+        <span className="font-semibold">{title}</span>
+        <span className="text-xs text-muted-foreground">{aside}</span>
       </div>
-      <span className="absolute -right-2 top-0 rotate-6 rounded-full bg-foreground px-3 py-2 text-[10px] text-background shadow-elegant">Responses, in real time</span>
+      {children}
     </div>
+  );
+}
+
+function Check({ on }: { on: boolean }) {
+  return (
+    <span
+      className={`grid h-4 w-4 shrink-0 place-items-center rounded-[3px] text-[10px] ${on ? "bg-primary text-primary-foreground" : "border border-input"}`}
+    >
+      {on ? "✓" : ""}
+    </span>
+  );
+}
+
+export function ShredAIPreview() {
+  return (
+    <PreviewWindow title="Riverside, exec summary" aside="Writing…">
+      <div className="space-y-4 px-4 pb-6 pt-4 leading-relaxed">
+        <p className="ml-auto w-fit rounded-md bg-primary px-3 py-2 text-primary-foreground">
+          Draft an executive summary
+        </p>
+        <p>
+          Harbor &amp; Pine has spent fifteen years designing public spaces that communities
+          actually use. For the Riverside Library renovation, we propose a phased approach that
+          keeps the library open throughout construction, opens the ground floor to the river, and
+          adds flexible rooms
+          <span className="stream-caret ml-0.5 inline-block h-3.5 w-0.5 translate-y-0.5 bg-primary" />
+        </p>
+      </div>
+    </PreviewWindow>
   );
 }
 
 export function IntegrationPreview() {
-  const steps = [
-    { label: "Connect", state: "done" },
-    { label: "Choose folders", state: "done" },
-    { label: "Review & sync", state: "current" },
-  ] as const;
+  const folders = [
+    { name: "Proposals / 2026", detail: "3 files", on: true },
+    { name: "Team bios", detail: "2 files", on: true },
+    { name: "Project sheets", detail: "2 files", on: true },
+    { name: "Finance", detail: "No access", on: false },
+  ];
 
   return (
-    <div className="project-art relative mx-auto w-full max-w-sm py-6" aria-hidden="true">
-      <div className="rotate-2 rounded-2xl border border-foreground/10 bg-card p-4 shadow-elegant">
-        <div className="flex items-center justify-between border-b border-border pb-3 text-[10px] font-medium">
-          <span>Integrations</span>
-          <span className="rounded-full bg-muted px-2.5 py-1 text-muted-foreground">Step 3 of 3</span>
-        </div>
-        <div className="mt-4 flex items-center justify-center gap-3">
-          <span className="grid h-11 w-11 place-items-center rounded-xl bg-muted font-display text-xs font-semibold">Fb</span>
-          <span className="flex items-center gap-1">
-            <span className="h-1 w-1 rounded-full bg-primary" />
-            <span className="h-1 w-1 rounded-full bg-primary/70" />
-            <span className="h-1 w-1 rounded-full bg-primary/40" />
-          </span>
-          <span className="grid h-11 w-11 place-items-center rounded-xl bg-muted font-display text-xs font-semibold">Cn</span>
-        </div>
-        <ol className="mt-4 space-y-2">
-          {steps.map((step, index) => (
-            <li key={step.label} className={`flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[10px] ${step.state === "current" ? "bg-muted font-medium" : "text-muted-foreground"}`}>
-              <span className={`grid h-4 w-4 place-items-center rounded-full text-[8px] ${step.state === "done" ? "bg-foreground text-background" : "border border-primary text-primary"}`}>
-                {step.state === "done" ? "✓" : index + 1}
-              </span>
-              {step.label}
-            </li>
-          ))}
-        </ol>
+    <PreviewWindow title="Choose folders" aside="Filebird, signed in">
+      <ul className="divide-y divide-border">
+        {folders.map((folder) => (
+          <li
+            key={folder.name}
+            className={`flex items-center gap-3 px-4 py-3 ${folder.on ? "" : "text-muted-foreground"}`}
+          >
+            <Check on={folder.on} />
+            <span className="flex-1">{folder.name}</span>
+            <span className="text-xs text-muted-foreground">{folder.detail}</span>
+          </li>
+        ))}
+      </ul>
+      <div className="flex justify-end border-t border-border px-4 py-3">
+        <span className="rounded-md bg-foreground px-3 py-1.5 text-xs font-medium text-background">
+          Sync 7 files
+        </span>
       </div>
-      <div className="absolute -bottom-1 -left-3 -rotate-6 flex items-center gap-2 rounded-xl border border-border bg-card px-3.5 py-2.5 text-[10px] shadow-elegant">
-        <span className="h-1.5 w-1.5 rounded-full bg-[oklch(0.65_0.14_155)]" />
-        Connected · 128 files
-      </div>
-    </div>
+    </PreviewWindow>
   );
 }
 
 export function BulkEditPreview() {
-  const rows = [true, true, false, true, false];
+  const rows = [
+    { title: "Executive summary", status: "Draft", on: true },
+    { title: "Project approach", status: "Approved", on: false },
+    { title: "Team & key personnel", status: "Draft", on: true },
+    { title: "Relevant experience", status: "Draft", on: true },
+  ];
 
   return (
-    <div className="project-art relative mx-auto w-full max-w-sm py-6" aria-hidden="true">
-      <div className="-rotate-2 rounded-2xl border border-foreground/10 bg-card p-4 shadow-elegant">
-        <div className="flex items-center justify-between border-b border-border pb-3 text-[10px] font-medium">
-          <span>Proposal sections</span>
-          <span className="text-muted-foreground">24 items</span>
-        </div>
-        <ul className="mt-3 space-y-1.5">
-          {rows.map((selected, index) => (
-            <li key={index} className={`flex items-center gap-2.5 rounded-lg px-2 py-2 ${selected ? "bg-primary/10" : ""}`}>
-              <span className={`grid h-3.5 w-3.5 place-items-center rounded-[4px] text-[8px] ${selected ? "bg-primary text-primary-foreground" : "border border-input"}`}>{selected ? "✓" : ""}</span>
-              <span className="h-1.5 rounded-full bg-border" style={{ width: `${[58, 44, 66, 50, 38][index]}%` }} />
-              <span className="ml-auto h-3 w-9 rounded-full bg-muted" />
-            </li>
-          ))}
-        </ul>
+    <PreviewWindow title="Proposal sections" aside="Riverside Library">
+      <div className="flex items-center justify-between bg-foreground px-4 py-2.5 text-background">
+        <span>3 selected</span>
+        <span className="font-medium">Edit together</span>
       </div>
-      <div className="absolute -bottom-1 left-1/2 flex -translate-x-1/2 rotate-1 items-center gap-3 whitespace-nowrap rounded-full bg-foreground py-2 pl-4 pr-2 text-[10px] text-background shadow-elegant">
-        3 selected
-        <span className="rounded-full bg-background px-3 py-1 text-foreground">Edit together</span>
-      </div>
-    </div>
-  );
-}
-
-export function StorefrontPreview({ title, tone }: { title: string; tone: "blush" | "secondary" }) {
-  return (
-    <div className="project-art relative mx-auto w-full max-w-[15rem] py-4" aria-hidden="true">
-      <div className="rotate-2 rounded-2xl border border-foreground/10 bg-card p-3 shadow-elegant">
-        <div className="flex items-center justify-between border-b border-border pb-2 text-[9px] font-medium">
-          <span>{title}</span>
-          <span className="rounded-full border border-border px-2 py-0.5">Shop</span>
-        </div>
-        <div className={`mt-3 rounded-lg p-3 ${tone === "blush" ? "bg-blush" : "bg-secondary"}`}>
-          <p className="font-serif text-lg italic leading-none">Made with care.</p>
-        </div>
-        <div className="mt-2 grid grid-cols-3 gap-1.5">
-          {["bg-secondary", "bg-accent", "bg-blush"].map((color) => (
-            <div key={color} className={`aspect-square rounded-md ${color}`} />
-          ))}
-        </div>
-      </div>
-    </div>
+      <ul className="divide-y divide-border">
+        {rows.map((row) => (
+          <li
+            key={row.title}
+            className={`flex items-center gap-3 px-4 py-3 ${row.on ? "bg-primary/5" : ""}`}
+          >
+            <Check on={row.on} />
+            <span className="flex-1">{row.title}</span>
+            <span className="text-xs text-muted-foreground">{row.status}</span>
+          </li>
+        ))}
+      </ul>
+    </PreviewWindow>
   );
 }

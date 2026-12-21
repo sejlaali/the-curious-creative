@@ -27,11 +27,10 @@ export type Decision = { title: string; body: ReactNode };
 export type CaseStudy = {
   slug: CaseStudySlug;
   path: "/work/shredai" | "/work/document-integrations" | "/work/bulk-proposal-editing";
-  number: string;
   name: string;
-  /** Headline, with the emphasised word passed separately so it can be set in italic serif. */
-  headline: { before: string; emphasis: string; after?: string };
+  headline: string;
   type: string;
+  /** Background of the coloured field behind the preview. */
   theme: string;
   cardSummary: string;
   summary: string;
@@ -51,11 +50,10 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "document-integrations",
     path: "/work/document-integrations",
-    number: "01",
     name: "Egnyte & SharePoint",
-    headline: { before: "Making document integrations ", emphasis: "easier", after: " to trust." },
-    type: "Integrations · Workflow design",
-    theme: "bg-muted",
+    headline: "Making document integrations easier to trust.",
+    type: "Integrations, workflow design",
+    theme: "bg-field-blue",
     cardSummary:
       "Bringing documents from Egnyte and SharePoint into ShredAI, so everything lives in one place. A story about clear setup steps, honest status, and feedback people can act on.",
     summary:
@@ -146,11 +144,10 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "bulk-proposal-editing",
     path: "/work/bulk-proposal-editing",
-    number: "02",
     name: "Bulk proposal editing",
-    headline: { before: "Making proposal editing ", emphasis: "more efficient." },
-    type: "Workflow design · UI engineering",
-    theme: "bg-muted",
+    headline: "Making proposal editing more efficient.",
+    type: "Workflow design, UI engineering",
+    theme: "bg-field-green",
     cardSummary:
       "Editing many proposal items at once without losing track. A balance of speed, clarity, and control, with a review step before anything changes.",
     summary:
@@ -241,11 +238,10 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "shredai",
     path: "/work/shredai",
-    number: "03",
     name: "ShredAI",
-    headline: { before: "Building a ", emphasis: "real-time", after: " AI experience." },
-    type: "AI product · UI engineering",
-    theme: "bg-muted",
+    headline: "Building a real-time AI experience.",
+    type: "AI product, UI engineering",
+    theme: "bg-field-ochre",
     cardSummary:
       "An AI writing assistant for proposals and pursuits. I built the streaming, multi-chat interface that makes working with AI feel responsive and intuitive, not like a basic chatbot.",
     summary:
@@ -261,7 +257,7 @@ export const caseStudies: CaseStudy[] = [
       description:
         "How Sejla Ali built a real-time, streaming, multi-chat AI interface for proposal writing, with an interactive conceptual prototype.",
     },
-    Preview: () => <ShredAIPreview size="lg" />,
+    Preview: () => <ShredAIPreview />,
     overview: (
       <>
         Writing proposals is slow, repetitive, and high-stakes. ShredAI is an AI assistant that

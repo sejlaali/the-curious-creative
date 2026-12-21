@@ -1,6 +1,5 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { StorefrontPreview } from "@/components/case-study/previews";
 import { caseStudies } from "@/content/case-studies";
 
 export const Route = createFileRoute("/")({
@@ -51,8 +50,8 @@ const jobs = [
   },
   {
     years: "2017 & 2019",
-    role: "B.A. Political Science · Software Engineering Immersive",
-    place: "Hunter College (CUNY) · General Assembly",
+    role: "B.A. Political Science, Software Engineering Immersive",
+    place: "Hunter College (CUNY), General Assembly",
     note: "From politics to programming.",
   },
 ];
@@ -60,27 +59,29 @@ const jobs = [
 const independentProjects = [
   {
     title: "Heartshare Designs",
-    type: "Shopify · E-commerce",
+    type: "Shopify store",
     description: "From in-person sales and hand-tracked orders to a full online store for a student-run vocational program.",
     href: "https://heartsharedesigns.com",
-    tone: "blush" as const,
+    image: "/work/heartshare-designs.jpg",
+    alt: "Product listing page of the Heartshare Designs store",
   },
   {
     title: "Ash & Co.",
-    type: "E-commerce · Web engineering",
+    type: "Website and online store",
     description: "A first website and online store for a business that was taking every order by hand.",
     href: "https://shopashandco.org/",
-    tone: "secondary" as const,
+    image: "/work/ash-and-co.jpg",
+    alt: "Homepage of the Ash & Co. store, with a close-up of beaded bracelets",
   },
 ];
 
 const skills = ["TypeScript", "React", "Next.js", "Node.js", "GraphQL", "SQL", "LLM interfaces", "Streaming UI", "Claude Code", "Shopify", "Docker", "Mixpanel"];
 
 const principles = [
-  { number: "01", title: "Understand the friction", text: "Start with what the person is trying to do and where the current experience gets in their way." },
-  { number: "02", title: "Talk through the workflow", text: "Map the steps, discuss the trade-offs, and make the why clear before choosing the interface." },
-  { number: "03", title: "Build the interaction", text: "Turn product intent into a working UI, including the in-between states that make it feel considered." },
-  { number: "04", title: "Look at the result", text: "Use what happens after release to learn what helped and decide what needs another iteration." },
+  { title: "Understand the friction", text: "Start with what the person is trying to do and where the current experience gets in their way." },
+  { title: "Talk through the workflow", text: "Map the steps, discuss the trade-offs, and make the why clear before choosing the interface." },
+  { title: "Build the interaction", text: "Turn product intent into a working UI, including the in-between states that make it feel considered." },
+  { title: "Look at the result", text: "Use what happens after release to learn what helped and decide what needs another iteration." },
 ];
 
 function statusFor(hour: number) {
@@ -137,54 +138,15 @@ function NycClock() {
   );
 }
 
-function HeroArtwork() {
+function SectionHeading({ id, children }: { id: string; children: string }) {
   return (
-    <div className="hero-image relative mx-auto w-full max-w-md lg:mr-0" aria-hidden="true">
-      <div className="hero-blob absolute inset-[7%] rounded-[42%] bg-primary/25" />
-      <div className="absolute -left-1 top-[14%] rounded-full border border-border bg-card px-4 py-2 text-xs font-medium shadow-elegant">UI + product + code</div>
-      <div className="absolute -right-2 bottom-[13%] z-20 rotate-6 rounded-2xl bg-foreground px-5 py-4 text-background shadow-elegant">
-        <p className="font-display text-2xl font-semibold">100+</p>
-        <p className="mt-0.5 text-xs text-background/65">customers reached</p>
-      </div>
-      <div className="hero-ui relative z-10 mx-auto w-[88%] rotate-3 rounded-[1.75rem] border border-foreground/10 bg-card p-4 shadow-elegant">
-        <div className="flex items-center justify-between border-b border-border px-1 pb-4">
-          <div className="flex gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-full bg-primary" />
-            <span className="h-2.5 w-2.5 rounded-full bg-secondary" />
-            <span className="h-2.5 w-2.5 rounded-full bg-accent" />
-          </div>
-          <span className="rounded-full bg-muted px-3 py-1 text-[10px] text-muted-foreground">A more human interface</span>
-        </div>
-        <div className="mt-5 rounded-2xl bg-muted p-4">
-          <div className="flex items-center gap-2 text-xs font-medium">
-            <span className="grid h-7 w-7 place-items-center rounded-lg bg-foreground text-[10px] text-background">AI</span>
-            ShredAI
-            <span className="ml-auto h-1.5 w-1.5 rounded-full bg-primary" />
-          </div>
-          <p className="mt-5 max-w-[15rem] font-display text-xl font-medium leading-snug">How can I help you move forward?</p>
-          <div className="mt-5 space-y-2">
-            <div className="h-2 w-full rounded-full bg-border" />
-            <div className="h-2 w-4/5 rounded-full bg-border" />
-            <div className="h-2 w-3/5 rounded-full bg-border" />
-          </div>
-        </div>
-        <div className="ml-auto mt-4 max-w-[75%] rounded-2xl rounded-br-sm bg-primary px-4 py-3 text-xs leading-relaxed text-primary-foreground">
-          Clear, useful, and easy to use.
-        </div>
-        <div className="mt-5 flex items-center gap-3 rounded-full border border-border px-4 py-3 text-xs text-muted-foreground">
-          <span>Start a conversation...</span>
-          <span className="ml-auto grid h-7 w-7 place-items-center rounded-full bg-foreground text-background">↑</span>
-        </div>
-      </div>
-      <svg className="absolute -bottom-2 left-[4%] h-16 w-16 text-primary" viewBox="0 0 64 64" fill="none">
-        <path d="M32 3v58M3 32h58M11 11l42 42M53 11 11 53" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-      </svg>
-    </div>
+    <h2 id={id} className="text-2xl font-semibold tracking-[-0.02em] md:text-3xl">
+      {children}
+    </h2>
   );
 }
 
 function Index() {
-  const [openJob, setOpenJob] = useState<number | null>(0);
   const [copied, setCopied] = useState(false);
 
   const copyEmail = async () => {
@@ -194,260 +156,150 @@ function Index() {
   };
 
   return (
-    <main className="mx-auto max-w-[80rem] px-5 text-foreground sm:px-8 lg:px-12">
-      <nav className="flex items-center justify-between gap-4 py-6 text-sm" aria-label="Main navigation">
-        <a href="#top" className="flex shrink-0 items-center gap-2 font-display text-base font-semibold tracking-[-0.03em]">
-          <span className="h-2.5 w-2.5 rounded-full bg-primary" aria-hidden />
-          sejla ali
-        </a>
-        <div className="hidden items-center gap-1 rounded-full border border-border bg-card/75 p-1.5 shadow-sm backdrop-blur-md md:flex">
-          <a href="#work" className="rounded-full bg-foreground px-4 py-2 text-xs font-medium text-background">Work</a>
-          <a href="#experience" className="rounded-full px-4 py-2 text-xs font-medium transition-colors hover:bg-muted">Experience</a>
-          <a href="#interests" className="rounded-full px-4 py-2 text-xs font-medium transition-colors hover:bg-muted">Beyond work</a>
+    <main id="top" className="mx-auto max-w-[76rem] px-5 sm:px-8">
+      <nav className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2 py-6" aria-label="Main navigation">
+        <a href="#top" className="font-semibold">Sejla Ali</a>
+        <div className="flex flex-wrap gap-x-6 gap-y-1 text-[15px]">
+          <a href="#work" className="hover:text-primary">Work</a>
+          <a href="#experience" className="hover:text-primary">Experience</a>
+          <a href="#interests" className="hover:text-primary">About</a>
+          <a href="#contact" className="hover:text-primary">Contact</a>
         </div>
-        <a href="#contact" className="group flex shrink-0 items-center gap-2 rounded-full bg-foreground px-4 py-2.5 text-xs font-medium text-background transition-transform hover:-translate-y-0.5 sm:px-5">
-          Let's talk <span aria-hidden className="transition-transform group-hover:rotate-45">↗</span>
-        </a>
       </nav>
 
-      <header id="top" className="grid items-center gap-16 pb-24 pt-16 md:pt-24 lg:grid-cols-[1.15fr_0.85fr] lg:gap-12 lg:pb-32 lg:pt-28">
-        <div>
-          <p className="hero-line font-serif text-2xl italic md:text-3xl">Hi, I'm Sejla <span className="whitespace-nowrap text-muted-foreground">(SHAY-lah).</span></p>
-          <p className="hero-line mt-5 text-[11px] font-medium uppercase tracking-[0.16em] text-muted-foreground sm:text-xs">UI &amp; Product Engineer · New York · Open to remote</p>
-          <h1 className="hero-line mt-7 max-w-3xl font-display text-[2.75rem] font-semibold leading-[1.03] tracking-[-0.055em] sm:text-6xl lg:text-[4.35rem]">
-            I build AI products with a <em className="font-serif font-normal italic tracking-[-0.02em] text-primary">human</em> point of view.
-          </h1>
-          <p className="hero-line mt-7 max-w-xl text-base leading-relaxed text-muted-foreground md:text-lg">
+      <header className="pb-16 pt-14 md:pb-20 md:pt-24">
+        <h1 className="max-w-4xl text-[2.5rem] font-semibold leading-[1.05] tracking-[-0.035em] sm:text-6xl lg:text-7xl">
+          I'm Sejla, a UI and product engineer in New York.
+        </h1>
+        <div className="mt-8 grid gap-6 md:mt-10 lg:grid-cols-[minmax(0,38rem)_auto] lg:items-end lg:justify-between">
+          <p className="text-lg leading-relaxed text-muted-foreground">
             Seven years at OpenAsset, from Support Engineer to Software Engineer II. I helped launch ShredAI to 100+ customers. My focus is the interface: how people move through a product, where they get stuck, and how feedback shapes what comes next.
           </p>
-          <div className="hero-line mt-9 flex flex-wrap items-center gap-4">
-            <a href="#work" className="group rounded-full bg-foreground px-6 py-3.5 text-sm font-medium text-background transition-transform hover:-translate-y-0.5">
-              Explore my work <span aria-hidden className="ml-2 inline-block transition-transform group-hover:translate-y-0.5">↓</span>
-            </a>
-            <span className="flex items-center gap-2 text-xs text-muted-foreground">
-              <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-primary" aria-hidden />
-              <NycClock />
-            </span>
-          </div>
+          <p className="text-[15px] leading-relaxed text-muted-foreground lg:text-right">
+            Pronounced SHAY-lah
+            <br />
+            Open to remote
+          </p>
         </div>
-        <HeroArtwork />
       </header>
 
-      <section id="work" className="scroll-reveal scroll-mt-8 py-12 md:py-16" aria-labelledby="work-heading">
-        <div className="mb-10 flex flex-col justify-between gap-5 md:flex-row md:items-end">
-          <div>
-            <p className="mb-4 text-xs font-medium uppercase tracking-[0.16em] text-muted-foreground">Selected Work &amp; Case Studies</p>
-            <h2 id="work-heading" className="max-w-2xl font-display text-4xl font-semibold leading-[1.08] tracking-[-0.045em] md:text-5xl">
-              A few things I've helped <em className="font-serif font-normal italic text-primary">shape.</em>
-            </h2>
-          </div>
-          <p className="max-w-xs text-sm leading-relaxed text-muted-foreground">Three product stories, each with an original prototype in place of screenshots I can't share.</p>
+      <section id="work" className="scroll-mt-6" aria-labelledby="work-heading">
+        <div className="mb-8">
+          <SectionHeading id="work-heading">Selected work</SectionHeading>
         </div>
 
-        <div className="grid gap-6 lg:grid-cols-2">
-          {caseStudies.map((study, index) => {
-            const featured = index === 0;
-            return (
-              <Link
-                key={study.slug}
-                to={study.path}
-                className={`project-card group overflow-hidden rounded-[2rem] border border-foreground/5 ${study.theme} ${featured ? "lg:col-span-2 lg:grid lg:grid-cols-[0.9fr_1.1fr] lg:items-center" : "flex flex-col"}`}
-              >
-                <div className={`flex min-h-72 items-center justify-center overflow-hidden px-7 sm:px-12 ${featured ? "lg:order-2 lg:min-h-[28rem]" : "sm:min-h-80"}`}>
-                  <study.Preview />
-                </div>
-                <div className={`p-7 sm:p-9 ${featured ? "lg:p-12" : "lg:p-10"}`}>
-                  <div className="flex flex-wrap items-center gap-3 text-[11px] font-medium uppercase tracking-[0.12em] text-muted-foreground">
-                    <span className="text-primary">{study.number}</span>
-                    <span>{study.type}</span>
-                    {featured && <span className="rounded-full bg-foreground px-2.5 py-1 text-[10px] tracking-[0.1em] text-background">Featured</span>}
-                  </div>
-                  <div className="mt-5 flex items-start justify-between gap-5">
-                    <h3 className={`font-display font-semibold tracking-[-0.04em] ${featured ? "text-4xl md:text-5xl" : "text-3xl md:text-4xl"}`}>{study.name}</h3>
-                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-foreground/15 text-lg transition-all duration-300 group-hover:bg-foreground group-hover:text-background" aria-hidden>→</span>
-                  </div>
-                  <p className="mt-2 font-serif text-xl italic">
-                    {study.headline.before}
-                    {study.headline.emphasis}
-                    {study.headline.after}
-                  </p>
-                  <p className="mt-4 max-w-md text-sm leading-relaxed text-muted-foreground md:text-base">{study.cardSummary}</p>
-                  <span className="mt-7 inline-flex items-center gap-2 rounded-full bg-foreground px-5 py-3 text-sm font-medium text-background transition-transform group-hover:-translate-y-0.5">
-                    Explore case study <span aria-hidden className="transition-transform group-hover:translate-x-1">→</span>
-                  </span>
-                </div>
-              </Link>
-            );
-          })}
+        <div className="space-y-14 md:space-y-16">
+          {caseStudies.map((study) => (
+            <Link key={study.slug} to={study.path} className="group grid gap-6 md:grid-cols-[1.35fr_1fr] md:gap-10 lg:gap-14">
+              <div className={`flex min-h-72 justify-center overflow-hidden rounded-md px-6 pt-12 sm:min-h-[21rem] sm:px-10 ${study.theme}`}>
+                <study.Preview />
+              </div>
+              <div className="flex flex-col items-start md:py-2">
+                <h3 className="text-2xl font-semibold tracking-[-0.02em] md:text-3xl">{study.name}</h3>
+                <p className="mt-1 text-[15px] text-muted-foreground">{study.type}</p>
+                <p className="mt-5 max-w-md leading-relaxed">{study.cardSummary}</p>
+                <span className="text-link mt-6 font-medium">Read the case study</span>
+              </div>
+            </Link>
+          ))}
         </div>
 
-        <section className="mt-16 md:mt-20" aria-labelledby="independent-heading">
-          <div className="mb-6 flex flex-col justify-between gap-3 md:flex-row md:items-end">
-            <div>
-              <p className="text-xs font-medium uppercase tracking-[0.16em] text-muted-foreground">Independent projects</p>
-              <h3 id="independent-heading" className="mt-3 font-display text-2xl font-semibold tracking-[-0.035em] md:text-3xl">
-                Freelance &amp; <em className="font-serif font-normal italic text-primary">e-commerce.</em>
-              </h3>
-            </div>
-            <p className="max-w-xs text-sm leading-relaxed text-muted-foreground">Storefronts for small businesses and nonprofits, from manual orders to online sales.</p>
+        <section className="mt-20 md:mt-24" aria-labelledby="independent-heading">
+          <div className="mb-8 flex flex-col justify-between gap-2 md:flex-row md:items-baseline">
+            <SectionHeading id="independent-heading">Freelance</SectionHeading>
+            <p className="text-[15px] text-muted-foreground">Storefronts for small businesses and nonprofits.</p>
           </div>
-          <div className="grid gap-5 md:grid-cols-2">
+          <div className="grid gap-10 md:grid-cols-2 md:gap-8">
             {independentProjects.map((project) => (
-              <a
-                key={project.title}
-                href={project.href}
-                target="_blank"
-                rel="noreferrer"
-                className="project-card group grid grid-cols-[minmax(0,1fr)_7.5rem] items-center gap-4 overflow-hidden rounded-[1.75rem] border border-border bg-card/70 p-6 sm:grid-cols-[minmax(0,1fr)_10rem] sm:p-7"
-              >
-                <div>
-                  <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-muted-foreground">{project.type}</p>
-                  <h4 className="mt-3 font-display text-xl font-semibold tracking-[-0.03em] md:text-2xl">{project.title}</h4>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{project.description}</p>
-                  <span className="link-underline mt-4 inline-block text-sm font-medium">
-                    Visit the site <span aria-hidden>↗</span>
-                    <span className="sr-only"> (opens in a new tab)</span>
-                  </span>
-                </div>
-                <StorefrontPreview title={project.title} tone={project.tone} />
+              <a key={project.title} href={project.href} target="_blank" rel="noreferrer" className="group">
+                <img
+                  src={project.image}
+                  alt={project.alt}
+                  width={1280}
+                  height={800}
+                  loading="lazy"
+                  className="aspect-[8/5] w-full rounded-md border border-border object-cover object-top"
+                />
+                <h3 className="mt-5 text-xl font-semibold tracking-[-0.015em]">{project.title}</h3>
+                <p className="mt-1 text-[15px] text-muted-foreground">{project.type}</p>
+                <p className="mt-3 max-w-md leading-relaxed">{project.description}</p>
+                <span className="text-link mt-4 inline-block font-medium">
+                  Visit the site<span className="sr-only"> (opens in a new tab)</span>
+                </span>
               </a>
             ))}
           </div>
         </section>
       </section>
 
-      <section className="scroll-reveal my-12 rounded-[2rem] bg-foreground px-6 py-12 text-background sm:px-10 md:my-16 md:px-14 md:py-16" aria-labelledby="approach-heading">
-        <div className="grid gap-10 lg:grid-cols-[0.75fr_1.25fr] lg:gap-16">
-          <div>
-            <p className="text-xs font-medium uppercase tracking-[0.16em] text-background/55">How I think about UI</p>
-            <h2 id="approach-heading" className="mt-5 max-w-md font-serif text-4xl italic leading-[1.08] md:text-5xl">Start with the person, not the component.</h2>
-          </div>
-          <div className="grid gap-x-8 gap-y-9 sm:grid-cols-2">
-            {principles.map((principle) => (
-              <div key={principle.number} className="border-t border-background/20 pt-5">
-                <span className="text-xs text-primary-soft">{principle.number}</span>
-                <h3 className="mt-3 text-sm font-medium">{principle.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-background/60">{principle.text}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section id="experience" className="scroll-reveal scroll-mt-8 py-12 md:py-16" aria-labelledby="experience-heading">
-        <div className="grid gap-10 lg:grid-cols-[0.35fr_0.65fr] lg:gap-16">
-          <div>
-            <p className="text-xs font-medium uppercase tracking-[0.16em] text-muted-foreground">Experience</p>
-            <h2 id="experience-heading" className="mt-5 font-display text-4xl font-semibold leading-[1.08] tracking-[-0.045em] md:text-5xl">Seven years of <em className="font-serif font-normal italic text-primary">getting curious.</em></h2>
-            <p className="mt-5 max-w-xs text-sm leading-relaxed text-muted-foreground">From solving support problems to designing and building the software behind them.</p>
-          </div>
-          <div>
-            <ol className="border-t border-foreground/15">
-              {jobs.map((job, index) => {
-                const open = openJob === index;
-                return (
-                  <li key={job.role} className="border-b border-foreground/15">
-                    <button
-                      type="button"
-                      onClick={() => setOpenJob(open ? null : index)}
-                      aria-expanded={open}
-                      className="group grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-4 py-6 text-left sm:grid-cols-[7.5rem_minmax(0,1fr)_auto]"
-                    >
-                      <span className="hidden text-xs tabular-nums text-muted-foreground sm:block">{job.years}</span>
-                      <span className="min-w-0">
-                        <span className="block font-display text-lg font-medium tracking-[-0.025em] transition-colors group-hover:text-primary">{job.role}</span>
-                        <span className="mt-1 block text-sm text-muted-foreground">{job.place}</span>
-                      </span>
-                      <span aria-hidden className={`grid h-8 w-8 place-items-center rounded-full border border-border text-lg transition-all duration-300 ${open ? "rotate-45 bg-foreground text-background" : "group-hover:bg-muted"}`}>+</span>
-                    </button>
-                    <div className={`grid transition-all duration-500 ${open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
-                      <div className="overflow-hidden">
-                        <p className="max-w-xl pb-7 text-sm leading-relaxed text-muted-foreground sm:pl-[8.5rem]">
-                          <span className="mb-2 block text-xs sm:hidden">{job.years}</span>
-                          {job.note}
-                        </p>
-                      </div>
-                    </div>
-                  </li>
-                );
-              })}
-            </ol>
-            <div className="mt-8 flex flex-wrap gap-2">
-              {skills.map((skill) => (
-                <span key={skill} className="rounded-full border border-border bg-card/60 px-3.5 py-2 text-xs text-muted-foreground transition-all duration-200 hover:-translate-y-0.5 hover:border-primary hover:text-primary">
-                  {skill}
-                </span>
-              ))}
+      <section className="mt-20 border-t border-foreground pt-8 md:mt-28" aria-labelledby="approach-heading">
+        <SectionHeading id="approach-heading">How I work</SectionHeading>
+        <div className="mt-8 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+          {principles.map((principle) => (
+            <div key={principle.title}>
+              <h3 className="font-semibold">{principle.title}</h3>
+              <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">{principle.text}</p>
             </div>
-          </div>
+          ))}
         </div>
       </section>
 
-      <section id="interests" className="scroll-reveal scroll-mt-8 py-12 md:py-16" aria-labelledby="interests-heading">
-        <div className="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
-          <div>
-            <p className="text-xs font-medium uppercase tracking-[0.16em] text-muted-foreground">Beyond the screen</p>
-            <h2 id="interests-heading" className="mt-5 font-display text-4xl font-semibold tracking-[-0.045em] md:text-5xl">A little more <em className="font-serif font-normal italic text-primary">me.</em></h2>
-          </div>
-          <p className="text-sm text-muted-foreground">Usually exploring, training, or listening.</p>
-        </div>
-        <div className="grid gap-6 md:grid-cols-3">
-          {interests.map((interest, index) => (
-            <article key={interest.title} className={`interest-card group rounded-[1.75rem] border border-border bg-card/70 p-3 ${index === 1 ? "md:translate-y-8" : ""}`}>
-              <div className="overflow-hidden rounded-[1.25rem]">
-                <img
-                  src={interest.image}
-                  alt={interest.alt}
-                  style={interest.position ? { objectPosition: interest.position } : undefined}
-                  width={700}
-                  height={525}
-                  loading="lazy"
-                  className="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                />
+      <section id="experience" className="mt-20 scroll-mt-6 border-t border-foreground pt-8 md:mt-28" aria-labelledby="experience-heading">
+        <SectionHeading id="experience-heading">Experience</SectionHeading>
+        <ol className="mt-6 divide-y divide-border">
+          {jobs.map((job) => (
+            <li key={job.role} className="grid gap-x-8 gap-y-2 py-7 md:grid-cols-[8rem_1fr_1.6fr]">
+              <p className="text-[15px] tabular-nums text-muted-foreground">{job.years}</p>
+              <div>
+                <h3 className="font-semibold">{job.role}</h3>
+                <p className="text-[15px] text-muted-foreground">{job.place}</p>
               </div>
-              <div className="px-3 pb-4 pt-6">
-                <h3 className="font-serif text-3xl italic">{interest.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{interest.text}</p>
-                {interest.places && (
-                  <ul aria-label="Places I've been" className="mt-4 flex flex-wrap gap-x-2 gap-y-1 text-xs text-muted-foreground">
-                    {interest.places.map((place, placeIndex) => (
-                      <li key={place}>
-                        {place}{placeIndex < (interest.places?.length ?? 0) - 1 ? " ·" : ""}
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </div>
+              <p className="max-w-[38rem] leading-relaxed">{job.note}</p>
+            </li>
+          ))}
+          <li className="grid gap-x-8 gap-y-2 py-7 md:grid-cols-[8rem_1fr_1.6fr]">
+            <h3 className="font-semibold md:col-start-2">Tools</h3>
+            <p className="max-w-[38rem] leading-relaxed">{skills.join(", ")}</p>
+          </li>
+        </ol>
+      </section>
+
+      <section id="interests" className="mt-16 scroll-mt-6 border-t border-foreground pt-8 md:mt-20" aria-labelledby="interests-heading">
+        <SectionHeading id="interests-heading">Outside of work</SectionHeading>
+        <div className="mt-8 grid gap-10 md:grid-cols-3 md:gap-8">
+          {interests.map((interest) => (
+            <article key={interest.title}>
+              <img
+                src={interest.image}
+                alt={interest.alt}
+                style={interest.position ? { objectPosition: interest.position } : undefined}
+                width={900}
+                height={1125}
+                loading="lazy"
+                className="aspect-[4/5] w-full rounded-md object-cover"
+              />
+              <h3 className="mt-5 text-xl font-semibold tracking-[-0.015em]">{interest.title}</h3>
+              <p className="mt-2 leading-relaxed">{interest.text}</p>
+              {interest.places && (
+                <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">Places I've been: {interest.places.join(", ")}.</p>
+              )}
             </article>
           ))}
         </div>
       </section>
 
-      <section id="contact" className="scroll-reveal scroll-mt-8 pb-10 pt-16 md:pt-24">
-        <div className="relative overflow-hidden rounded-[2rem] bg-foreground px-6 py-16 text-background sm:px-10 md:px-14 md:py-20">
-          <div className="absolute -right-16 -top-24 h-64 w-64 rounded-full border-[40px] border-primary/25" aria-hidden />
-          <p className="text-xs font-medium uppercase tracking-[0.16em] text-background/55">Say hi</p>
-          <h2 className="relative mt-5 max-w-3xl font-display text-4xl font-semibold leading-[1.06] tracking-[-0.05em] md:text-6xl">
-            Have a good problem? <em className="font-serif font-normal italic text-primary-soft">Let's talk.</em>
-          </h2>
-          <p className="mt-6 max-w-lg text-sm leading-relaxed text-background/60 md:text-base">I'm always happy to talk through a product, a tricky workflow, or a new opportunity.</p>
-          <div className="relative mt-10 flex flex-wrap items-center gap-3">
-            <button
-              type="button"
-              onClick={copyEmail}
-              className="group relative overflow-hidden rounded-full bg-background px-6 py-3.5 text-sm font-medium text-foreground transition-transform active:scale-95"
-            >
-              <span className={`block transition-transform duration-300 ${copied ? "-translate-y-8" : ""}`}>sejlaali@gmail.com</span>
-              <span className={`absolute inset-0 flex items-center justify-center transition-transform duration-300 ${copied ? "" : "translate-y-8"}`}>Copied ✓</span>
-            </button>
-            <a href="mailto:sejlaali@gmail.com" className="rounded-full border border-background/30 px-6 py-3.5 text-sm transition-colors hover:border-primary-soft hover:text-primary-soft">Send email</a>
-            <a href="/Sejla_Ali_Resume.pdf" download="Sejla_Ali_Resume.pdf" className="rounded-full border border-background/30 px-6 py-3.5 text-sm transition-colors hover:border-primary-soft hover:text-primary-soft">Resume (PDF) ↓</a>
-            <a href="https://linkedin.com/in/sejlaali" target="_blank" rel="noreferrer" className="rounded-full border border-background/30 px-6 py-3.5 text-sm transition-colors hover:border-primary-soft hover:text-primary-soft">LinkedIn ↗</a>
-          </div>
+      <section id="contact" className="mt-20 scroll-mt-6 border-t border-foreground pt-8 md:mt-28" aria-labelledby="contact-heading">
+        <SectionHeading id="contact-heading">Get in touch</SectionHeading>
+        <p className="mt-4 max-w-lg text-lg leading-relaxed text-muted-foreground">I'm always happy to talk through a product, a tricky workflow, or a new opportunity.</p>
+        <a href="mailto:sejlaali@gmail.com" className="text-link mt-8 inline-block text-[1.65rem] font-semibold tracking-[-0.025em] sm:text-5xl">sejlaali@gmail.com</a>
+        <div className="mt-8 flex flex-wrap gap-x-7 gap-y-3 font-medium">
+          <button type="button" onClick={copyEmail} aria-live="polite" className="text-link cursor-pointer">{copied ? "Copied" : "Copy email"}</button>
+          <a href="/Sejla_Ali_Resume.pdf" download="Sejla_Ali_Resume.pdf" className="text-link">Resume (PDF)</a>
+          <a href="https://linkedin.com/in/sejlaali" target="_blank" rel="noreferrer" className="text-link">LinkedIn</a>
         </div>
-        <footer className="mt-14 flex flex-col justify-between gap-3 border-t border-border pt-6 text-xs text-muted-foreground sm:flex-row">
-          <p>© {new Date().getFullYear()} Sejla Ali · Made in New York, between sets</p>
-          <a href="#top" className="link-underline self-start">Back to top ↑</a>
+        <footer className="mt-20 flex flex-col justify-between gap-2 py-8 text-sm text-muted-foreground sm:flex-row">
+          <p>© {new Date().getFullYear()} Sejla Ali</p>
+          <NycClock />
         </footer>
       </section>
     </main>
