@@ -169,19 +169,21 @@ function Index() {
         </div>
       </nav>
 
-      <header className="pb-16 pt-10 md:pb-24 md:pt-14">
-        <h1 className="max-w-4xl text-[2.5rem] font-semibold leading-[1.05] tracking-[-0.035em] sm:text-6xl lg:text-7xl">
-          I'm Sejla, a UI and product engineer in New York.
-        </h1>
-        <p className="mt-8 max-w-[38rem] text-lg leading-relaxed text-muted-foreground md:mt-10">
-          Seven years at OpenAsset, from Support Engineer to Software Engineer II. I helped launch ShredAI to 100+ customers. My focus is the interface: how people move through a product, where they get stuck, and how feedback shapes what comes next.
-        </p>
-        <p className="mt-5 text-[15px] leading-relaxed text-muted-foreground">
-          Pronounced SHAY-lah
-          <br />
-          Open to remote
-        </p>
-        <div className="mt-10 md:max-w-[min(44rem,calc(100%-11.5rem))]">
+      <header className="grid gap-10 pb-16 pt-10 md:pb-24 md:pt-14 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-center lg:gap-12 xl:grid-cols-[minmax(0,1fr)_27rem] xl:gap-16">
+        <div>
+          <h1 className="max-w-4xl text-[2.5rem] font-semibold leading-[1.05] tracking-[-0.035em] sm:text-6xl xl:text-7xl">
+            I'm Sejla, a UI and product engineer in New York.
+          </h1>
+          <p className="mt-8 max-w-[38rem] text-lg leading-relaxed text-muted-foreground md:mt-10">
+            Seven years at OpenAsset, from Support Engineer to Software Engineer II. I helped launch ShredAI to 100+ customers. My focus is the interface: how people move through a product, where they get stuck, and how feedback shapes what comes next.
+          </p>
+          <p className="mt-5 text-[15px] leading-relaxed text-muted-foreground">
+            Pronounced SHAY-lah
+            <br />
+            Open to remote
+          </p>
+        </div>
+        <div className="md:max-w-[44rem]">
           <StudioIllustration />
         </div>
       </header>
