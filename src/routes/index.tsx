@@ -2,6 +2,7 @@ import { Link, createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { StudioIllustration } from "@/components/home/StudioIllustration";
 import { caseStudies } from "@/content/case-studies";
+import { shareTags } from "@/lib/share";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -15,10 +16,10 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: "Sejla Ali · UI & Product Engineer, New York" },
       {
         property: "og:description",
-        content: "The interface, the workflow, and the outcome. Explore Sejla's UI engineering work and product perspective.",
+        content: "Selected work, case studies and experience, from AI chat interfaces to online stores for small businesses.",
       },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
+      ...shareTags("/"),
     ],
   }),
   component: Index,

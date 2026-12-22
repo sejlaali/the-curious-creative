@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import type { CaseStudy } from "@/content/case-studies";
+import { shareTags } from "@/lib/share";
 
 const sections = [
   { id: "overview", label: "Overview" },
@@ -22,7 +23,7 @@ export function caseStudyHead(study: CaseStudy) {
       { property: "og:title", content: study.seo.title },
       { property: "og:description", content: study.seo.description },
       { property: "og:type", content: "article" },
-      { name: "twitter:card", content: "summary" },
+      ...shareTags(study.path),
       { name: "twitter:title", content: study.seo.title },
       { name: "twitter:description", content: study.seo.description },
     ],
