@@ -1,5 +1,6 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
+import { StudioIllustration } from "@/components/home/StudioIllustration";
 import { caseStudies } from "@/content/case-studies";
 
 export const Route = createFileRoute("/")({
@@ -84,18 +85,10 @@ const principles = [
   { title: "Look at the result", text: "Use what happens after release to learn what helped and decide what needs another iteration." },
 ];
 
-function statusFor(hour: number) {
-  if (hour >= 6 && hour < 9) return "probably at the gym";
-  if (hour >= 9 && hour < 18) return "probably shipping something";
-  if (hour >= 18 && hour < 23) return "music on, off duty";
-  return "probably asleep";
-}
-
 const interests = [
   {
     title: "Traveling",
     text: "South Korea and Iceland are my latest favorites. I love experiencing new norms, and seeing more of the world fuels my soul.",
-    places: ["Thailand", "South Korea", "Croatia", "Guyana", "Czech Republic", "Portugal", "Iceland", "Costa Rica", "Kosovo", "London", "France", "Germany", "Spain", "Montenegro", "Bosnia", "Mexico"],
     image: "/interests/travel.jpg",
     alt: "Sejla standing in front of a waterfall in Iceland",
   },
@@ -113,6 +106,15 @@ const interests = [
     alt: "Green stage lights and haze over the crowd at an EDM show under the K Bridge",
   },
 ];
+
+const places = ["Thailand", "South Korea", "Croatia", "Guyana", "Czech Republic", "Portugal", "Iceland", "Costa Rica", "Kosovo", "London", "France", "Germany", "Spain", "Montenegro", "Bosnia", "Mexico"];
+
+function statusFor(hour: number) {
+  if (hour >= 6 && hour < 9) return "probably at the gym";
+  if (hour >= 9 && hour < 18) return "probably shipping something";
+  if (hour >= 18 && hour < 23) return "music on, off duty";
+  return "probably asleep";
+}
 
 function NycClock() {
   const [time, setTime] = useState("");
@@ -167,19 +169,20 @@ function Index() {
         </div>
       </nav>
 
-      <header className="pb-16 pt-14 md:pb-20 md:pt-24">
+      <header className="pb-16 pt-10 md:pb-24 md:pt-14">
         <h1 className="max-w-4xl text-[2.5rem] font-semibold leading-[1.05] tracking-[-0.035em] sm:text-6xl lg:text-7xl">
           I'm Sejla, a UI and product engineer in New York.
         </h1>
-        <div className="mt-8 grid gap-6 md:mt-10 lg:grid-cols-[minmax(0,38rem)_auto] lg:items-end lg:justify-between">
-          <p className="text-lg leading-relaxed text-muted-foreground">
-            Seven years at OpenAsset, from Support Engineer to Software Engineer II. I helped launch ShredAI to 100+ customers. My focus is the interface: how people move through a product, where they get stuck, and how feedback shapes what comes next.
-          </p>
-          <p className="text-[15px] leading-relaxed text-muted-foreground lg:text-right">
-            Pronounced SHAY-lah
-            <br />
-            Open to remote
-          </p>
+        <p className="mt-8 max-w-[38rem] text-lg leading-relaxed text-muted-foreground md:mt-10">
+          Seven years at OpenAsset, from Support Engineer to Software Engineer II. I helped launch ShredAI to 100+ customers. My focus is the interface: how people move through a product, where they get stuck, and how feedback shapes what comes next.
+        </p>
+        <p className="mt-5 text-[15px] leading-relaxed text-muted-foreground">
+          Pronounced SHAY-lah
+          <br />
+          Open to remote
+        </p>
+        <div className="mt-10 md:max-w-[min(44rem,calc(100%-11.5rem))]">
+          <StudioIllustration />
         </div>
       </header>
 
@@ -192,7 +195,9 @@ function Index() {
           {caseStudies.map((study) => (
             <Link key={study.slug} to={study.path} className="group grid gap-6 md:grid-cols-[1.35fr_1fr] md:gap-10 lg:gap-14">
               <div className={`flex min-h-72 justify-center overflow-hidden rounded-md px-6 pt-12 sm:min-h-[21rem] sm:px-10 ${study.theme}`}>
-                <study.Preview />
+                <div className="preview-lift -mb-3 flex w-full justify-center">
+                  <study.Preview />
+                </div>
               </div>
               <div className="flex flex-col items-start md:py-2">
                 <h3 className="text-2xl font-semibold tracking-[-0.02em] md:text-3xl">{study.name}</h3>
@@ -280,11 +285,16 @@ function Index() {
               />
               <h3 className="mt-5 text-xl font-semibold tracking-[-0.015em]">{interest.title}</h3>
               <p className="mt-2 leading-relaxed">{interest.text}</p>
-              {interest.places && (
-                <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">Places I've been: {interest.places.join(", ")}.</p>
-              )}
             </article>
           ))}
+        </div>
+        <div className="mt-16 md:mt-20">
+          <h3 className="text-2xl font-semibold tracking-[-0.02em]">Places I've been</h3>
+          <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-lg font-semibold tracking-[-0.015em] text-muted-foreground sm:gap-x-6 sm:text-xl">
+            {places.map((place) => (
+              <li key={place}>{place}</li>
+            ))}
+          </ul>
         </div>
       </section>
 

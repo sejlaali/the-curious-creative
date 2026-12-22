@@ -191,6 +191,12 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ring); outline-
 @keyframes pulse-dot { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
 @media (prefers-reduced-motion: no-preference) { .pulse-dot { animation: pulse-dot 2s ease-in-out infinite; } }
 
+/* Homepage */
+@media (prefers-reduced-motion: no-preference) {
+  .preview-lift { transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .group:hover .preview-lift, .group:focus-visible .preview-lift { transform: translateY(-0.75rem); }
+}
+
 /* Case studies */
 .confirm-chip {
   display: inline;
