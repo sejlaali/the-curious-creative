@@ -30,7 +30,7 @@ const jobs = [
     years: "2024 to now",
     role: "Software Engineer II",
     place: "OpenAsset, NYC",
-    note: "Built the real-time streaming chat UI for ShredAI (100+ customers). Created Claude Code workflows, with custom skills and subagents, that 3 engineers adopted, cutting manual review time by 50%. Planned and shipped bulk proposal editing, using Claude subagents to generate tickets and work them in parallel. Mentoring 2 junior engineers.",
+    note: "Built the real-time streaming chat UI for ShredAI (100+ customers). Co-owned engineering for the Egnyte and SharePoint integrations, from planning through release. Created Claude Code workflows, with custom skills and subagents, that 3 engineers adopted, cutting manual review time by 50%. Planned and shipped bulk proposal editing, using Claude subagents to generate tickets and work them in parallel. Mentoring 2 junior engineers.",
   },
   {
     years: "2025 to now",
@@ -42,7 +42,7 @@ const jobs = [
     years: "2020 to 2024",
     role: "Software Engineer",
     place: "OpenAsset",
-    note: "Led a design-system refactor in Storybook, built D3 system-metrics dashboards, and shipped a Next.js and GraphQL app. Also delivered localization, user management feature across the platform.",
+    note: "Led a design-system refactor in Storybook, built D3 system-metrics dashboards, and shipped a Next.js and GraphQL app. Also delivered localization and user management features across the platform.",
   },
   {
     years: "2019 to 2020",
@@ -70,7 +70,7 @@ const independentProjects = [
   {
     title: "Ash & Co.",
     type: "Website and online store",
-    description: "A first website and online store for a business that was taking every order by hand.",
+    description: "A first website and online store for a handmade jewelry enterprise that provides job training for people with disabilities. Before this, every order was taken by hand.",
     href: "https://shopashandco.org/",
     image: "/work/ash-and-co.jpg",
     alt: "Homepage of the Ash & Co. store, with a close-up of beaded bracelets",
@@ -163,7 +163,7 @@ function Index() {
         <div className="flex flex-wrap gap-x-6 gap-y-1 text-[15px]">
           <a href="#work" className="hover:text-primary">Work</a>
           <a href="#experience" className="hover:text-primary">Experience</a>
-          <a href="#interests" className="hover:text-primary">About</a>
+          <a href="#interests" className="hover:text-primary">Interests</a>
           <a href="#contact" className="hover:text-primary">Contact</a>
         </div>
       </nav>
@@ -171,16 +171,21 @@ function Index() {
       <header className="grid gap-10 pb-16 pt-10 md:pb-24 md:pt-14 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-center lg:gap-12 xl:grid-cols-[minmax(0,1fr)_27rem] xl:gap-16">
         <div>
           <h1 className="max-w-4xl text-[2.5rem] font-semibold leading-[1.05] tracking-[-0.035em] sm:text-6xl xl:text-7xl">
-            I'm Sejla, a UI and product engineer in New York.
+            I build interfaces for complex B2B products.
           </h1>
           <p className="mt-8 max-w-[38rem] text-lg leading-relaxed text-muted-foreground md:mt-10">
-            Seven years at OpenAsset, from Support Engineer to Software Engineer II. I helped launch ShredAI to 100+ customers. My focus is the interface: how people move through a product, where they get stuck, and how feedback shapes what comes next.
+            I'm Sejla, a product-minded frontend engineer in New York. At OpenAsset, I built the streaming chat interface for ShredAI, an AI proposal-writing tool used by 100+ customers. I started there in support seven years ago, and now work mainly in React, TypeScript and GraphQL.
           </p>
           <p className="mt-5 text-[15px] leading-relaxed text-muted-foreground">
             Pronounced SHAY-lah
             <br />
             Open to remote
           </p>
+          <div className="mt-8 flex flex-wrap gap-x-7 gap-y-3 font-medium">
+            <a href="/Sejla_Ali_Resume.pdf" download="Sejla_Ali_Resume.pdf" className="text-link">Resume (PDF)</a>
+            <a href="https://github.com/sejlaali" target="_blank" rel="noreferrer" className="text-link">GitHub</a>
+            <a href="https://linkedin.com/in/sejlaali" target="_blank" rel="noreferrer" className="text-link">LinkedIn</a>
+          </div>
         </div>
         <div className="md:max-w-[44rem]">
           <StudioIllustration />
@@ -299,6 +304,7 @@ function Index() {
           <button type="button" onClick={copyEmail} aria-live="polite" className="text-link cursor-pointer">{copied ? "Copied" : "Copy email"}</button>
           <a href="/Sejla_Ali_Resume.pdf" download="Sejla_Ali_Resume.pdf" className="text-link">Resume (PDF)</a>
           <a href="https://linkedin.com/in/sejlaali" target="_blank" rel="noreferrer" className="text-link">LinkedIn</a>
+          <a href="https://github.com/sejlaali" target="_blank" rel="noreferrer" className="text-link">GitHub</a>
         </div>
         <footer className="mt-20 flex flex-col justify-between gap-2 py-8 text-sm text-muted-foreground sm:flex-row">
           <p>© {new Date().getFullYear()} Sejla Ali</p>

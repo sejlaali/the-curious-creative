@@ -48,6 +48,106 @@ export type CaseStudy = {
 
 export const caseStudies: CaseStudy[] = [
   {
+    slug: "shredai",
+    path: "/work/shredai",
+    name: "ShredAI",
+    headline: "Building a real-time AI experience.",
+    type: "AI product, UI engineering",
+    theme: "bg-field-ochre",
+    cardSummary:
+      "An AI writing assistant for proposals and pursuits. I built the streaming, multi-chat interface that makes working with AI feel responsive and intuitive, not like a basic chatbot.",
+    summary:
+      "ShredAI helps teams draft proposal and pursuit content with AI. I worked on the frontend people actually spend time in: streaming responses, multiple conversations, and all the small states in between.",
+    meta: [
+      { label: "Role", value: "Software Engineer II, OpenAsset" },
+      { label: "Timeline", value: "2025 – 2026" },
+      { label: "Team", value: "Cross-team: product design, backend, AI" },
+      { label: "Stack", value: "React, TypeScript, GraphQL subscriptions, Apollo Client" },
+    ],
+    seo: {
+      title: "ShredAI case study · Sejla Ali",
+      description:
+        "How Sejla Ali built a real-time, streaming, multi-chat AI interface for proposal writing, with an animated conceptual prototype.",
+    },
+    Preview: () => <ShredAIPreview />,
+    overview: (
+      <>
+        Writing proposals is slow, repetitive, and high-stakes. ShredAI is an AI assistant that
+        helps teams draft and refine proposal and pursuit content, and it reached 100+ customers. My
+        work focused on the experience of working <em>with</em> the AI: asking, waiting, reading,
+        refining, and coming back later.
+      </>
+    ),
+    challenge: {
+      intro:
+        "A chat box is easy to build. A chat experience people trust with real work is not. The hard parts were mostly about time and state.",
+      points: [
+        "Long AI responses take a while. A spinner and a blank screen feel broken, even when nothing is wrong.",
+        "People work on more than one thing at once, so a single conversation quickly becomes a bottleneck.",
+        "A response can stall or fail halfway through, and the interface still needs to make sense when it does.",
+        "Many people arrive not knowing what to ask, so an empty prompt box is its own kind of friction.",
+      ],
+    },
+    role: {
+      owned: [
+        "Built the real-time streaming chat UI, so responses appear progressively as they are generated.",
+        "Built multi-chat interactions: starting, switching between, and returning to conversations.",
+        "Shaped the interface states people see while working with the AI: waiting, streaming, done, and error.",
+      ],
+      collaborated:
+        "The initial build was a larger, cross-team effort. I worked closely with product design on how the experience should feel, and with the backend and AI teams on how responses reached the interface.",
+    },
+    decisions: [
+      {
+        title: "Stream the answer, don't hide it",
+        body: "Showing text as it arrives turns waiting into reading. It also lets people judge early whether a response is heading in the right direction.",
+      },
+      {
+        title: "Treat conversations like workspaces",
+        body: "Separate conversations let people keep a cover letter, an executive summary, and a quick question apart, and come back to each without losing context.",
+      },
+      {
+        title: "Help people start",
+        body: "Suggested prompts and contextual actions lower the cost of the first message and hint at what the assistant is good at.",
+      },
+      {
+        title: "Design the in-between states",
+        body: (
+          <>
+            Most of the experience happens between “sent” and “done”. Each state got a clear visual:
+            thinking, streaming, complete, and failed with a way to retry.
+          </>
+        ),
+      },
+    ],
+    solution: {
+      intro:
+        "A short loop of the core interaction: picking a suggested prompt, watching the reply stream in, refining it, and starting a new conversation. It's an original recreation with fictional content, not the real product.",
+    },
+    technical: {
+      stack: ["React", "TypeScript", "GraphQL subscriptions", "Apollo Client"],
+      considerations: [
+        {
+          title: "Real-time UI state",
+          body: "Keeping streamed text, message history, and the conversation list in sync as tokens arrive, without the UI flickering or jumping.",
+        },
+        {
+          title: "Streaming delivery",
+          body: "Responses reach the browser through GraphQL subscriptions, and the interface renders each partial response as it arrives.",
+        },
+        {
+          title: "Switching mid-stream",
+          body: "Making sure a response keeps its place when someone moves to another conversation and back.",
+        },
+      ],
+    },
+    reflection: {
+      learned:
+        "AI interfaces are mostly about trust and time. The model matters, but so does whether people can tell what is happening, recover when something goes wrong, and pick up where they left off.",
+      next: "Give people more control after a response arrives, like refining one part of an answer instead of asking the whole question again.",
+    },
+  },
+  {
     slug: "document-integrations",
     path: "/work/document-integrations",
     name: "Egnyte & SharePoint",
@@ -127,7 +227,7 @@ export const caseStudies: CaseStudy[] = [
         },
         {
           title: "Status as a first-class state",
-          body: "Modelling connection state explicitly so every screen can show the same, honest answer.",
+          body: "Modeling connection state explicitly so every screen can show the same, honest answer.",
         },
         {
           title: "Failure handling",
@@ -233,106 +333,6 @@ export const caseStudies: CaseStudy[] = [
       learned:
         "Speed only feels good when people stay in control. Deciding what not to allow in bulk mattered as much as the bulk action itself.",
       next: "Carefully expand which data types can be edited in bulk, guided by how people actually use it.",
-    },
-  },
-  {
-    slug: "shredai",
-    path: "/work/shredai",
-    name: "ShredAI",
-    headline: "Building a real-time AI experience.",
-    type: "AI product, UI engineering",
-    theme: "bg-field-ochre",
-    cardSummary:
-      "An AI writing assistant for proposals and pursuits. I built the streaming, multi-chat interface that makes working with AI feel responsive and intuitive, not like a basic chatbot.",
-    summary:
-      "ShredAI helps teams draft proposal and pursuit content with AI. I worked on the frontend people actually spend time in: streaming responses, multiple conversations, and all the small states in between.",
-    meta: [
-      { label: "Role", value: "Software Engineer II, OpenAsset" },
-      { label: "Timeline", value: "2025 – 2026" },
-      { label: "Team", value: "Cross-team: product design, backend, AI" },
-      { label: "Stack", value: "React, TypeScript, GraphQL subscriptions, Apollo Client" },
-    ],
-    seo: {
-      title: "ShredAI case study · Sejla Ali",
-      description:
-        "How Sejla Ali built a real-time, streaming, multi-chat AI interface for proposal writing, with an interactive conceptual prototype.",
-    },
-    Preview: () => <ShredAIPreview />,
-    overview: (
-      <>
-        Writing proposals is slow, repetitive, and high-stakes. ShredAI is an AI assistant that
-        helps teams draft and refine proposal and pursuit content, and it reached 100+ customers. My
-        work focused on the experience of working <em>with</em> the AI: asking, waiting, reading,
-        refining, and coming back later.
-      </>
-    ),
-    challenge: {
-      intro:
-        "A chat box is easy to build. A chat experience people trust with real work is not. The hard parts were mostly about time and state.",
-      points: [
-        "Long AI responses take a while. A spinner and a blank screen feel broken, even when nothing is wrong.",
-        "People work on more than one thing at once, so a single conversation quickly becomes a bottleneck.",
-        "A response can stall or fail halfway through, and the interface still needs to make sense when it does.",
-        "Many people arrive not knowing what to ask, so an empty prompt box is its own kind of friction.",
-      ],
-    },
-    role: {
-      owned: [
-        "Built the real-time streaming chat UI, so responses appear progressively as they are generated.",
-        "Built multi-chat interactions: starting, switching between, and returning to conversations.",
-        "Shaped the interface states people see while working with the AI: waiting, streaming, done, and error.",
-      ],
-      collaborated:
-        "The initial build was a larger, cross-team effort. I worked closely with product design on how the experience should feel, and with the backend and AI teams on how responses reached the interface.",
-    },
-    decisions: [
-      {
-        title: "Stream the answer, don't hide it",
-        body: "Showing text as it arrives turns waiting into reading. It also lets people judge early whether a response is heading in the right direction.",
-      },
-      {
-        title: "Treat conversations like workspaces",
-        body: "Separate conversations let people keep a cover letter, an executive summary, and a quick question apart, and come back to each without losing context.",
-      },
-      {
-        title: "Help people start",
-        body: "Suggested prompts and contextual actions lower the cost of the first message and hint at what the assistant is good at.",
-      },
-      {
-        title: "Design the in-between states",
-        body: (
-          <>
-            Most of the experience happens between “sent” and “done”. Each state got a clear visual:
-            thinking, streaming, complete, and failed with a way to retry.
-          </>
-        ),
-      },
-    ],
-    solution: {
-      intro:
-        "A short loop of the core interaction: picking a suggested prompt, watching the reply stream in, refining it, and starting a new conversation. It's an original recreation with fictional content, not the real product.",
-    },
-    technical: {
-      stack: ["React", "TypeScript", "GraphQL subscriptions", "Apollo Client"],
-      considerations: [
-        {
-          title: "Real-time UI state",
-          body: "Keeping streamed text, message history, and the conversation list in sync as tokens arrive, without the UI flickering or jumping.",
-        },
-        {
-          title: "Streaming delivery",
-          body: "Responses reach the browser through GraphQL subscriptions, and the interface renders each partial response as it arrives.",
-        },
-        {
-          title: "Switching mid-stream",
-          body: "Making sure a response keeps its place when someone moves to another conversation and back.",
-        },
-      ],
-    },
-    reflection: {
-      learned:
-        "AI interfaces are mostly about trust and time. The model matters, but so does whether people can tell what is happening, recover when something goes wrong, and pick up where they left off.",
-      next: "Give people more control after a response arrives, like refining one part of an answer instead of asking the whole question again.",
     },
   },
 ];

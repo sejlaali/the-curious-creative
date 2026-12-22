@@ -32,7 +32,7 @@ const FILES = [
   { name: "Riverside Library – draft v3.docx", type: "DOC", folder: "Proposals / 2026" },
   { name: "Harbor Point Ferry Terminal.pdf", type: "PDF", folder: "Proposals / 2026" },
   { name: "Maya Okafor – CV.docx", type: "DOC", folder: "Team bios" },
-  { name: "Northgate Community Centre.pdf", type: "PDF", folder: "Project sheets" },
+  { name: "Northgate Community Center.pdf", type: "PDF", folder: "Project sheets" },
 ];
 
 export function IntegrationDemo() {

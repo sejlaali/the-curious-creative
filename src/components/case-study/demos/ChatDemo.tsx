@@ -37,7 +37,7 @@ const REPLY_1 =
 const REPLY_2 =
   "Shorter version:\n\nHarbor & Pine designs public spaces people use. For Riverside, we'll keep the library open during construction and connect it to the river, with a team that has done this before.";
 
-const SUGGESTIONS = ["Draft an executive summary", "Summarise the RFP", "Suggest win themes"];
+const SUGGESTIONS = ["Draft an executive summary", "Summarize the RFP", "Suggest win themes"];
 
 export function ChatDemo() {
   const clock = useDemoClock(DURATION, 8800);
