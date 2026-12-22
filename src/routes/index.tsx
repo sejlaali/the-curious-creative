@@ -107,8 +107,6 @@ const interests = [
   },
 ];
 
-const places = ["Thailand", "South Korea", "Croatia", "Guyana", "Czech Republic", "Portugal", "Iceland", "Costa Rica", "Kosovo", "London", "France", "Germany", "Spain", "Montenegro", "Bosnia", "Mexico"];
-
 function statusFor(hour: number) {
   if (hour >= 6 && hour < 9) return "probably at the gym";
   if (hour >= 9 && hour < 18) return "probably shipping something";
@@ -289,14 +287,6 @@ function Index() {
               <p className="mt-2 leading-relaxed">{interest.text}</p>
             </article>
           ))}
-        </div>
-        <div className="mt-16 md:mt-20">
-          <h3 className="text-2xl font-semibold tracking-[-0.02em]">Places I've been</h3>
-          <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-lg font-semibold tracking-[-0.015em] text-muted-foreground sm:gap-x-6 sm:text-xl">
-            {places.map((place) => (
-              <li key={place}>{place}</li>
-            ))}
-          </ul>
         </div>
       </section>
 
