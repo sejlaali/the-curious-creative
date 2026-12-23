@@ -82,7 +82,13 @@ export const caseStudies: CaseStudy[] = [
     results: {
       label: "Results",
       intro:
-        "ShredAI launched quickly and reached 100+ customers. Since then, the work has been steady improvement, including changes based on client feedback.",
+        "ShredAI launched quickly and reached 100+ customers. Since then, the work has been steady improvement, shaped by client feedback.",
+      points: [
+        {
+          title: "Clients asked for a way to stop a response",
+          body: "The first version streamed answers but had no way to interrupt one. We added a stop button, so people can end a response while it's still streaming.",
+        },
+      ],
     },
     challenge: {
       intro:
@@ -139,11 +145,11 @@ export const caseStudies: CaseStudy[] = [
         },
         {
           title: "Streaming delivery",
-          body: "Responses reach the browser through GraphQL subscriptions, and the interface renders each partial response as it arrives.",
+          body: "Responses reach the browser through GraphQL subscriptions over a WebSocket connection, and the interface renders each partial response as it arrives.",
         },
         {
-          title: "Switching mid-stream",
-          body: "Making sure a response keeps its place when someone moves to another conversation and back.",
+          title: "Switching between conversations",
+          body: "Each conversation has its own chat ID, and the interface switches between conversations by ID, so a response keeps its place when someone moves away and comes back.",
         },
       ],
     },
@@ -161,12 +167,12 @@ export const caseStudies: CaseStudy[] = [
     type: "Integrations, workflow design",
     theme: "bg-field-blue",
     cardSummary:
-      "Bringing documents from Egnyte and SharePoint into ShredAI, so everything lives in one place. A story about clear setup steps, honest status, and feedback people can act on. Releasing soon.",
+      "Bringing documents from Egnyte and SharePoint into ShredAI, so everything lives in one place. A story about clear setup steps, honest status, and feedback people can act on. In progress, not yet released.",
     summary:
-      "Connecting two platforms sounds simple until you're the person doing it. These integrations will bring customers' Egnyte and SharePoint documents into ShredAI, and the work was about making setup and document access easy to understand.",
+      "Connecting two platforms sounds simple until you're the person doing it. These integrations will bring customers' Egnyte and SharePoint documents into ShredAI, and the work is about making setup and document access easy to understand.",
     meta: [
       { label: "Role", value: "Software Engineer II, OpenAsset" },
-      { label: "Timeline", value: "2026, releasing soon" },
+      { label: "Timeline", value: "In progress, not yet released" },
       { label: "Team", value: "Product designer, PM, two engineers" },
       { label: "Focus", value: "Integration setup, document workflows" },
     ],
@@ -187,7 +193,7 @@ export const caseStudies: CaseStudy[] = [
     results: {
       label: "Where it stands",
       intro:
-        "The integrations are releasing soon, so there are no usage numbers yet. User research showed that many clients already keep their proposals and data in Egnyte or SharePoint, and are excited to use those documents with ShredAI.",
+        "The integrations are still in progress and haven't been released, so there are no usage numbers yet. User research showed that many clients already keep their proposals and data in Egnyte or SharePoint, and are excited to use those documents with ShredAI.",
     },
     challenge: {
       intro:
@@ -201,11 +207,11 @@ export const caseStudies: CaseStudy[] = [
     },
     role: {
       owned: [
-        "Owned the engineering for the integrations end to end with one other engineer, from planning toward an upcoming release.",
-        "Focused on setup steps, connection feedback, and how connected documents show up in ShredAI.",
+        "Co-own the engineering for the integrations end to end with one other engineer.",
+        "Focus on setup steps, connection feedback, and how connected documents will show up in ShredAI.",
       ],
       collaborated:
-        "A small team: a product designer, a product manager, another software engineer, and me. Between us, we owned the whole piece of work.",
+        "A small team: a product designer, a product manager, another software engineer, and me. Between us, we own the whole piece of work.",
     },
     decisions: [
       {
