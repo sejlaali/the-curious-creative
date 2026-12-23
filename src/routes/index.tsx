@@ -30,7 +30,7 @@ const jobs = [
     years: "2024 to now",
     role: "Software Engineer II",
     place: "OpenAsset, NYC",
-    note: "Built the real-time streaming chat UI for ShredAI (100+ customers). Co-own engineering for the upcoming Egnyte and SharePoint integrations, not yet released. Created Claude Code workflows, with custom skills and subagents, that 3 engineers adopted, cutting manual review time by 50%. Planned and shipped bulk proposal editing, using Claude subagents to generate tickets and work them in parallel. Mentoring 2 junior engineers.",
+    note: "Built the real-time streaming chat UI for ShredAI (100+ customers). Co-own engineering for the upcoming Egnyte and SharePoint integrations, not yet released. Created Claude Code workflows, with custom skills and subagents, that 3 engineers adopted, cutting manual review time by 50%. Planned and shipped bulk proposal editing, using Claude subagents to generate tickets and work them in parallel. Mentored 2 junior engineers.",
   },
   {
     years: "2025 to now",
@@ -60,20 +60,20 @@ const jobs = [
 
 const independentProjects = [
   {
-    title: "Heartshare Designs",
-    type: "Shopify store",
-    description: "From in-person sales and hand-tracked orders to a full online store for a student-run vocational program.",
-    href: "https://heartsharedesigns.com",
-    image: "/work/heartshare-designs.jpg",
-    alt: "Product listing page of the Heartshare Designs store",
-  },
-  {
     title: "Ash & Co.",
     type: "Website and online store",
     description: "A first website and online store for a handmade jewelry enterprise that provides job training for people with disabilities. Before this, every order was taken by hand.",
     href: "https://shopashandco.org/",
     image: "/work/ash-and-co.jpg",
     alt: "Homepage of the Ash & Co. store, with a close-up of beaded bracelets",
+  },
+  {
+    title: "Heartshare Designs",
+    type: "Shopify store",
+    description: "From in-person sales and hand-tracked orders to a full online store for a student-run vocational program.",
+    href: "https://heartsharedesigns.com",
+    image: "/work/heartshare-designs.jpg",
+    alt: "Product listing page of the Heartshare Designs store",
   },
 ];
 
@@ -174,7 +174,7 @@ function Index() {
             I build interfaces for complex B2B products.
           </h1>
           <p className="mt-8 max-w-[38rem] text-lg leading-relaxed text-muted-foreground md:mt-10">
-            I'm Sejla, a product-minded frontend engineer in New York. At OpenAsset, I built the streaming chat interface for ShredAI, an AI proposal-writing tool used by 100+ customers. I started there in support seven years ago, and now work mainly in React, TypeScript and GraphQL.
+            I'm Sejla, a product-minded frontend engineer in New York. At OpenAsset, I built the streaming chat interface for ShredAI, an AI proposal-writing tool used by 100+ customers. I started there in support seven years ago, and now build mainly with Claude Code, in React, TypeScript and GraphQL.
           </p>
           <p className="mt-5 text-[15px] leading-relaxed text-muted-foreground">
             Pronounced SHAY-lah
