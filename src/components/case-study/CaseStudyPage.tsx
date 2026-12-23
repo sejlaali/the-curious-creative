@@ -5,6 +5,7 @@ import { shareTags } from "@/lib/share";
 
 const sections = [
   { id: "overview", label: "Overview" },
+  { id: "results", label: "Results" },
   { id: "challenge", label: "The challenge" },
   { id: "role", label: "My role" },
   { id: "thinking", label: "Thinking through the problem" },
@@ -30,8 +31,15 @@ export function caseStudyHead(study: CaseStudy) {
   };
 }
 
-function Section({ id, children }: { id: SectionId; children: ReactNode }) {
-  const label = sections.find((section) => section.id === id)?.label;
+function Section({
+  id,
+  label = sections.find((section) => section.id === id)?.label,
+  children,
+}: {
+  id: SectionId;
+  label?: string;
+  children: ReactNode;
+}) {
   return (
     <section
       id={id}
@@ -155,7 +163,7 @@ export function CaseStudyPage({
             {sections.map((section) => (
               <li key={section.id}>
                 <a href={`#${section.id}`} className="text-muted-foreground hover:text-foreground">
-                  {section.label}
+                  {section.id === "results" ? study.results.label : section.label}
                 </a>
               </li>
             ))}
@@ -165,6 +173,19 @@ export function CaseStudyPage({
         <article>
           <Section id="overview">
             <Lead>{study.overview}</Lead>
+          </Section>
+
+          <Section id="results" label={study.results.label}>
+            <Body>{study.results.intro}</Body>
+            {study.results.points && (
+              <Bullets
+                items={study.results.points.map((point) => (
+                  <>
+                    <span className="font-medium text-foreground">{point.title}.</span> {point.body}
+                  </>
+                ))}
+              />
+            )}
           </Section>
 
           <Section id="challenge">

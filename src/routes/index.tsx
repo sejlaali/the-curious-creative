@@ -30,7 +30,7 @@ const jobs = [
     years: "2024 to now",
     role: "Software Engineer II",
     place: "OpenAsset, NYC",
-    note: "Built the real-time streaming chat UI for ShredAI (100+ customers). Co-owned engineering for the Egnyte and SharePoint integrations, from planning through release. Created Claude Code workflows, with custom skills and subagents, that 3 engineers adopted, cutting manual review time by 50%. Planned and shipped bulk proposal editing, using Claude subagents to generate tickets and work them in parallel. Mentoring 2 junior engineers.",
+    note: "Built the real-time streaming chat UI for ShredAI (100+ customers). Co-own engineering for the Egnyte and SharePoint integrations, releasing soon. Created Claude Code workflows, with custom skills and subagents, that 3 engineers adopted, cutting manual review time by 50%. Planned and shipped bulk proposal editing, using Claude subagents to generate tickets and work them in parallel. Mentoring 2 junior engineers.",
   },
   {
     years: "2025 to now",

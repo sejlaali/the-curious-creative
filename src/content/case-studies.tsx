@@ -38,6 +38,7 @@ export type CaseStudy = {
   seo: { title: string; description: string };
   Preview: () => ReactNode;
   overview: ReactNode;
+  results: { label: string; intro: ReactNode; points?: Decision[] };
   challenge: { intro: ReactNode; points: ReactNode[] };
   role: { owned: ReactNode[]; collaborated: ReactNode };
   decisions: Decision[];
@@ -78,6 +79,11 @@ export const caseStudies: CaseStudy[] = [
         refining, and coming back later.
       </>
     ),
+    results: {
+      label: "Results",
+      intro:
+        "ShredAI launched quickly and reached 100+ customers. Since then, the work has been steady improvement, including changes based on client feedback.",
+    },
     challenge: {
       intro:
         "A chat box is easy to build. A chat experience people trust with real work is not. The hard parts were mostly about time and state.",
@@ -155,12 +161,12 @@ export const caseStudies: CaseStudy[] = [
     type: "Integrations, workflow design",
     theme: "bg-field-blue",
     cardSummary:
-      "Bringing documents from Egnyte and SharePoint into ShredAI, so everything lives in one place. A story about clear setup steps, honest status, and feedback people can act on.",
+      "Bringing documents from Egnyte and SharePoint into ShredAI, so everything lives in one place. A story about clear setup steps, honest status, and feedback people can act on. Releasing soon.",
     summary:
-      "Connecting two platforms sounds simple until you're the person doing it. These integrations bring customers' Egnyte and SharePoint documents into ShredAI, and the work was about making setup and document access easy to understand.",
+      "Connecting two platforms sounds simple until you're the person doing it. These integrations will bring customers' Egnyte and SharePoint documents into ShredAI, and the work was about making setup and document access easy to understand.",
     meta: [
       { label: "Role", value: "Software Engineer II, OpenAsset" },
-      { label: "Timeline", value: "2026" },
+      { label: "Timeline", value: "2026, releasing soon" },
       { label: "Team", value: "Product designer, PM, two engineers" },
       { label: "Focus", value: "Integration setup, document workflows" },
     ],
@@ -172,12 +178,17 @@ export const caseStudies: CaseStudy[] = [
     Preview: () => <IntegrationPreview />,
     overview: (
       <>
-        Teams keep their documents in tools like Egnyte and SharePoint. These integrations pull
+        Teams keep their documents in tools like Egnyte and SharePoint. These integrations will pull
         relevant documents from a customer's Egnyte or SharePoint site into ShredAI, so all of their
         documents live in one place. That only saves time if setup is understandable and people can
         tell what is actually connected.
       </>
     ),
+    results: {
+      label: "Where it stands",
+      intro:
+        "The integrations are releasing soon, so there are no usage numbers yet. User research showed that many clients already keep their proposals and data in Egnyte or SharePoint, and are excited to use those documents with ShredAI.",
+    },
     challenge: {
       intro:
         "Integrations fail quietly. The difficulty is rarely one screen; it's the gaps between steps.",
@@ -190,7 +201,7 @@ export const caseStudies: CaseStudy[] = [
     },
     role: {
       owned: [
-        "Owned the engineering for the integrations end to end with one other engineer, from planning through release.",
+        "Owned the engineering for the integrations end to end with one other engineer, from planning toward an upcoming release.",
         "Focused on setup steps, connection feedback, and how connected documents show up in ShredAI.",
       ],
       collaborated:
@@ -271,6 +282,21 @@ export const caseStudies: CaseStudy[] = [
         same change across many items at once.
       </>
     ),
+    results: {
+      label: "Results",
+      intro: "What we've seen since release, as of December 2026:",
+      points: [
+        { title: "People keep using it", body: "Customers have continued to use the bulk editor." },
+        {
+          title: "Changes go through",
+          body: "Every bulk edit applied so far has completed, with no partial or failed runs.",
+        },
+        {
+          title: "It's useful for more than one kind of edit",
+          body: "Customers have also used it to update metadata fields.",
+        },
+      ],
+    },
     challenge: {
       intro:
         "Bulk actions are powerful, and that's exactly the problem: a mistake is also made in bulk.",
